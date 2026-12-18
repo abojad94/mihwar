@@ -156,7 +156,7 @@ label input,label select,label textarea{margin-top:4px;color:var(--ink);font-wei
 .bar .mb{background:none;border:0;color:#fff;min-height:44px;width:44px;padding:0;justify-content:center}.bar .mb:hover{background:#1e2126}
 .bar .bn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}.bar .bn small{display:block;font-size:11px;font-weight:400;color:#8a9099}
 .bar .cc{background:#1e2126;border:1px solid #2c3138;color:#fff;border-inline-start:5px solid var(--cc);min-height:40px;font-weight:600}
-.bar .sp{flex:1}.bar .qb{display:flex;gap:6px}.bar .qb button{background:#1e2126;border-color:#2c3138;color:#e6e8eb;min-height:40px}.bar .qb button[aria-current=true]{background:#fff;color:#111}
+.bar .sp{flex:1}.bar .lgb{background:#1e2126;border-color:#2c3138;color:#e6e8eb;min-height:40px;padding:0 10px;white-space:nowrap}.bar .qb{display:flex;gap:6px}.bar .qb button{background:#1e2126;border-color:#2c3138;color:#e6e8eb;min-height:40px}.bar .qb button[aria-current=true]{background:#fff;color:#111}
 .bar .qb .ad{background:var(--brand);border-color:var(--brand);color:#0b0d0f;font-weight:700}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}.scrim.on{display:block}
 .side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,86vw);background:#121417;color:#d9dce0;z-index:31;display:none;flex-direction:column;gap:3px;padding:16px 12px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:0 0 40px rgba(0,0,0,.4)}
@@ -182,14 +182,14 @@ label input,label select,label textarea{margin-top:4px;color:var(--ink);font-wei
 @media(max-width:820px){.botb{bottom:84px;width:50px;height:50px;min-height:50px}.bot{bottom:142px}}
 .tbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff1d1;color:#7a4c00;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700}.tbar small{display:block;font-weight:500;font-size:12px}.tbar button{background:#fff;border:0;color:#7a4c00;font-weight:700}
 [hidden]{display:none!important}
-#gate .pri{background:var(--brand)!important;color:#0b0d0f!important;border-color:var(--brand)!important;justify-content:center}#gate form{max-height:100%;overflow:auto}
+#gate .pri,#lock .pri{background:var(--brand)!important;color:#0b0d0f!important;border-color:var(--brand)!important;justify-content:center;font-weight:700}#gate h2,#lock h2{text-align:center;width:100%}#gLogo,#lockLogo{display:flex;justify-content:center}#lock input::placeholder{letter-spacing:0;font-size:16px}#lock .gby{color:#8a9099;font-size:12px;margin:0}#lock .gby b{color:#fff}#lock .gs{color:#c9cdd2;margin:0}#gate form{max-height:100%;overflow:auto}
 #gate input{letter-spacing:0;font-size:17px;text-align:start}#gate .gs{color:#c9cdd2;margin:0}#gate .ge{color:#ff8a8a;margin:0;min-height:1.3em}#gate .glink{color:#8fd9c4;background:none;border:0;justify-content:center;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 #gate .gplans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gate .gplans button{flex-direction:column;min-height:84px;background:#1e2126;border-color:#2c3138;color:#fff;position:relative;white-space:normal}#gate .gplans .best{border-color:var(--brand)}#gate .gplans i{position:absolute;top:-9px;inset-inline-start:10px;background:var(--brand);color:#0b0d0f;font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px}#gate .gplans s{opacity:.6}#gate .gplans p{grid-column:1/-1;margin:0;color:#9aa0a8;font-size:12.5px}
 #gate .gby{color:#8a9099;font-size:12px;margin:0}#gate .gby b{color:#fff}.upd{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--brand);color:#0b0d0f;border-radius:10px;padding:6px 10px;font-weight:700}.upd[hidden]{display:none}.upd button{min-height:32px;background:#0b0d0f;color:#fff;border:0}
 .updtop{position:fixed;top:64px;inset-inline:0;margin:auto;width:max-content;z-index:16}
 .cred{max-width:1300px;margin:26px auto 0;padding:14px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;line-height:1.8}
 .cred b{color:var(--ink)}.cred a{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
-.credc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.credc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:22px auto 0;max-width:520px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center}
 .credc p{margin:0}.credc a{font-weight:700;color:var(--ink);text-decoration:none}
 .cos-ed{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:8px}
 .cos-ed input[type=color]{padding:2px;height:44px}
@@ -258,7 +258,7 @@ html.nf .bnav{bottom:64px;border-radius:14px 14px 0 0}html.nf main{padding-botto
 <p class="gby" id="gby"></p><div id="glang"></div></form></div>
 <input type="file" id="bkFile" hidden>
 <div class="upd updtop" data-upd hidden>✨ <span id="updT">نسخة جديدة متاحة</span><button type="button" data-updgo>تحديث</button></div>
-<div class="lock" id="lock"><form id="lockf"><div id="lockLogo"></div><h2 id="lockT" style="margin:0"></h2><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><button class="pri" id="lockB"></button><p id="lockE" style="color:#ff8a8a;margin:0;min-height:1.5em"></p></form></div>
+<div class="lock" id="lock"><form id="lockf"><div id="lockLogo"></div><h2 id="lockT" style="margin:0"></h2><p class="gs" id="lockSub"></p><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><button class="pri" id="lockB"></button><p id="lockE" style="color:#ff8a8a;margin:0;min-height:1.5em"></p><p class="gby" id="lockBy"></p><div id="lockLang"></div></form></div>
 <datalist id="dl-cats"></datalist><datalist id="dl-docs"><option value="Teşvik Belgesi"><option value="DİİB Belgesi"><option value="İşyeri açma ruhsatı"><option value="Kapasite raporu"><option value="Yangın sigortası"><option value="ISO sertifikası"><option value="Araç muayenesi"></datalist>
 <datalist id="dl-sup"></datalist><datalist id="dl-mat"></datalist><datalist id="dl-mic"></datalist><datalist id="dl-addr"></datalist>
 <div class="toast" id="toast" role="status"></div>
@@ -467,7 +467,7 @@ function nextDue(it){let d=it.due;const tt=today();
 
 /* ---------- save ---------- */
 let saving=false,dirty=false,tmr;
-function save(){try{localStorage.setItem('mh-board',JSON.stringify(S))}catch(e){}if(!ref){status('local');return}status('saving');clearTimeout(tmr);tmr=setTimeout(flush,700)}
+function save(){try{localStorage.setItem('mh-board',JSON.stringify(S))}catch(e){}try{livePush()}catch(e){}if(!ref){status('local');return}status('saving');clearTimeout(tmr);tmr=setTimeout(flush,700)}
 async function flush(){if(saving){dirty=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)));status('ok')}catch(e){status(e&&e.code==='quota_exceeded'?'full':'err')}saving=false;if(dirty){dirty=false;flush()}}
 const logAdd=(txt,cos,ty,r)=>{const d=new Date();S.log.unshift({d:today(),tm:z(d.getHours())+':'+z(d.getMinutes()),t:txt,cos:arr(cos),ty:ty||'other',r:r||''});S.log=S.log.slice(0,600)};
 
@@ -526,7 +526,7 @@ const diibWarn=x=>diibEnd(x)&&diibRem(x)>0&&diff(diibEnd(x),today())<=60;
 /* ---------- shell ---------- */
 const logoSvg=(sz)=>{const b=brand();return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="${b.c}"/>${b.p}</svg>`};
 const NAVL=[['today','today','#2f6fed'],['orders','truck','#d98a00'],['olog','log','#8b5cf6'],['mails','mail','#0ea5e9'],['diib','paper','#e5383b'],['docs','docs','#0e9f9a'],['sup','sup','#db2777'],['log','next','#64748b'],['cust','sup','#25d366'],['set','set','#94a3b8']];
-const langBtns=()=>`<div class="langs">${LGS.map(l=>`<button data-lang="${l}" aria-pressed="${LG===l}">${{ar:'عربي',tr:'TR',en:'EN'}[l]}</button>`).join('')}</div>`;
+const langBtns=()=>`<div class="langs">${LGS.map(l=>`<button type="button" data-lang="${l}" aria-pressed="${LG===l}">${{ar:'عربي',tr:'TR',en:'EN'}[l]}</button>`).join('')}</div>`;
 const PH='0530 866 8226',PHL='+905308668226',EM='suhaib.abojad.2628@gmail.com';
 const credHtml=big=>big?`<div class="credc"><p>${t('cred1')} <b>Suhaib Ahmed</b><br><span class="sub">${t('cred2')}</span></p><p><a href="tel:${PHL}" dir="ltr">📞 ${PH}</a><br><a href="mailto:${EM}" dir="ltr">✉ ${EM}</a></p></div>`
   :`${t('cred1')} <b>Suhaib Ahmed</b> · ${t('cred2')}: <a href="tel:${PHL}" dir="ltr">${PH}</a> · <a href="mailto:${EM}" dir="ltr">${EM}</a>`;
@@ -538,7 +538,7 @@ function side(){const b=brand(),logo=`<div class="logo">${logoSvg(38)}<div><b>${
   $('#side').innerHTML=logo+`<button class="cosw" id="cosw" style="--cc:var(--${CUR})"><span>${esc(coName(CUR))}<small>${t('switchCo')} ⇄</small></span>${(()=>{const o=COK.filter(k=>k!==CUR).reduce((a,k)=>a+alertN(k),0);return o?`<span class="wb sm" style="position:static;margin-inline-start:auto">${o}</span>`:''})()}</button>`+
   `<button class="nav" id="ownsum" style="--nc:#25d366"><span class="ni">${ic('wa',18)}</span><span>${t('ownSum')}</span></button>`+NAVL.filter(([k])=>k!=='cust'||isAdmin()).map(([k,i,col])=>`<button class="nav" data-v="${k}" style="--nc:${col}" aria-current="${isCur(k)}"><span class="ni">${ic(i,18)}</span><span>${esc(t(k))}</span>${bd[k]?`<b class="${(k==='today'&&c.late)||k!=='today'?'r':''}">${bd[k]}</b>`:''}</button>`).join('')+foot}
 function bar(){const b=brand(),c=CUR?counts():null;
-  $('#bar').innerHTML=`<button class="mb" id="menu" aria-label="${esc(t('menu'))}">${ic('next',24).replace('M4 12h10M4 18h7','M4 12h16M4 18h16')}</button><span class="bn">${logoSvg(30)}<span>${esc(tx(b.n))}</span></span>${CUR?(()=>{const o=COK.filter(k=>k!==CUR).reduce((a,k)=>a+alertN(k),0);return `<button class="cc" id="cosw2" style="--cc:var(--${CUR})">${esc(coName(CUR))} ⇄${o?`<span class="wb sm" title="${esc(t('switchCo'))}">${o}</span>`:''}</button>`})():''}<span class="sp"></span>
+  $('#bar').innerHTML=`<button class="mb" id="menu" aria-label="${esc(t('menu'))}">${ic('next',24).replace('M4 12h10M4 18h7','M4 12h16M4 18h16')}</button><span class="bn">${logoSvg(30)}<span>${esc(tx(b.n))}</span></span>${CUR?(()=>{const o=COK.filter(k=>k!==CUR).reduce((a,k)=>a+alertN(k),0);return `<button class="cc" id="cosw2" style="--cc:var(--${CUR})">${esc(coName(CUR))} ⇄${o?`<span class="wb sm" title="${esc(t('switchCo'))}">${o}</span>`:''}</button>`})():''}<span class="sp"></span><button class="lgb" data-lang="${LGS[(LGS.indexOf(LG)+1)%LGS.length]}" aria-label="language">🌐 ${{ar:'عربي',tr:'TR',en:'EN'}[LG]}</button>
   ${CUR?`<span class="qb"><button data-v="today" aria-current="${isCur('today')}">${ic('today',16)} ${t('today')}</button><button data-v="orders" aria-current="${isCur('orders')}">${ic('truck',16)} ${t('orders')}</button><button data-new="item">${ic('plus',16)} ${t('newTask')}</button><button class="ad" data-v="oedit">${ic('plus',16)} ${t('newOrder')}</button></span>`:''}`;
   $('#bnav').innerHTML=CUR?`<button data-v="today" aria-current="${isCur('today')}">${ic('today',22)}<span>${t('today')}</span>${c.late+c.tod?`<b>${c.late+c.tod}</b>`:''}</button><button data-v="orders" aria-current="${isCur('orders')}">${ic('truck',22)}<span>${t('orders')}</span>${c.ordWarn?`<b>${c.ordWarn}</b>`:''}</button><button class="ad" data-v="oedit">${ic('plus',22)}<span>${t('order')}</span></button><button data-new="item">${ic('check',22)}<span>${t('followUp')}</span></button><button id="menu2">${ic('next',22).replace('M4 12h10M4 18h7','M4 12h16M4 18h16')}<span>${t('menu')}</span></button>`:''}
 const drawer=on=>{$('#side').classList.toggle('on',on);$('#scrim').classList.toggle('on',on)};
@@ -785,6 +785,7 @@ function vSet(){const c=cfg(),addrs=arr(c.addrs).length?c.addrs:DEFADDR;
    <h3 style="margin-top:14px">${t('rcptT')}</h3>${arr(c.rcpt).length?`<div class="rc">${c.rcpt.map(e=>`<button data-rcrm="${esc(e)}" dir="ltr">${esc(e)} ✕</button>`).join('')}</div>`:`<p class="sub">${t('rcptNone')}</p>`}</div>
   </section><aside>
   <div class="panel"><h3>${t('cityT')}</h3><form id="cityf" class="acts" style="margin:0"><input id="cityIn" value="${esc((c.city&&c.city.n)||'Mersin')}" style="flex:1;width:auto"><button class="pri">${t('cityGo')}</button></form></div>
+  ${isAdmin()?livePanel():''}
   <div class="panel"><h3>💾 ${t('bkT')}</h3><p class="sub" style="margin:0 0 8px">${t('bkHint')}</p><div class="acts"><button id="bkOutB" class="pri">${t('bkOut')}</button><button id="bkInB">${t('bkInB')}</button></div></div>
   <div class="panel"><h3>${ic('lock',18)} ${t('pinT')}</h3><p class="sub" style="margin:0 0 10px">${c.pin?t('pinOn'):t('pinHint')}</p><form id="pinf" class="grid" style="grid-template-columns:minmax(0,1fr)"><label>${t('pinNew')}<input id="pinNew" type="password" autocomplete="new-password"></label><div class="acts"><button class="pri">${c.pin?t('pinChange'):t('pinSet')}</button>${c.pin?`<button type="button" id="lockNow">${t('lockNow')}</button>`:''}</div></form></div>
   ${nPanel()}</aside></div>`}
@@ -867,7 +868,10 @@ document.addEventListener('click',e=>{const T=e.target;
     else if(mf.dataset.munq){m.st='draft';save();render()}
     else if(mf.dataset.med)openMail(m);
     else if(mf.dataset.c==='1'){S.mails=S.mails.filter(x=>x!==m);save();render();toast(t('deleted'))}else{mf.dataset.c='1';mf.textContent=t('sure')}return}
-  if(T.closest('#ownsum')){drawer(false);const ph=(cosList().find(x=>x.k===CUR)||{}).ph;window.open(waTo(phoneIntl(ph),ownerSummary(CUR)),'_blank','noopener');return}
+  if(T.closest('#ownsum')){drawer(false);const ph=(cosList().find(x=>x.k===CUR)||{}).ph,w=window.open('about:blank','_blank');ownerLink(CUR).then(u=>{const m=ownerSummary(CUR)+'\n\n🔗 '+u;if(w)w.location=waTo(phoneIntl(ph),m);else location.href=waTo(phoneIntl(ph),m)});return}
+  if(T.closest('#liveGo')){liveLogin();return}if(T.closest('#liveOut')){liveLogout();return}
+  const lsd=T.closest('[data-lsend]');if(lsd){const k=lsd.dataset.lsend,ph=(cosList().find(x=>x.k===k)||{}).ph;window.open(waTo(phoneIntl(ph),lt('liveMsg')+'\n'+liveUrl(k)),'_blank','noopener');return}
+  const lcp=T.closest('[data-lcopy]');if(lcp){const u=liveUrl(lcp.dataset.lcopy);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(lt('liveCopied'))).catch(()=>toast(u));return}
   if(T.closest('#bkOutB')){backupOut();return}
   if(T.closest('#bkInB,#gRestore')){$('#bkFile').click();return}
   if(T.closest('[data-updgo]')){doUpdate();return}
@@ -892,7 +896,7 @@ document.addEventListener('click',e=>{const T=e.target;
   const exr=T.closest('[data-exrm]');if(exr){const x=arr(S.diib).find(r=>r.id===exr.closest('[data-xid]').dataset.xid);if(x){x.ex=arr(x.ex).filter(q2=>q2.id!==exr.dataset.exrm);save();render()}return}
   const dxe=T.closest('[data-dxe]');if(dxe){const x=arr(S.diib).find(r=>r.id===dxe.dataset.dxe);if(x)openForm('diib',x);return}
   const rcr=T.closest('[data-rcrm]');if(rcr){cfg().rcpt=arr(cfg().rcpt).filter(x=>x!==rcr.dataset.rcrm);save();render();return}
-  const lg=T.closest('[data-lang]');if(lg){LG=lg.dataset.lang;try{localStorage.setItem('mt-lang',LG)}catch(x){}render();drawBot();if(gateMode)showGate(gateMode,$('#gErr').textContent);return}
+  const lg=T.closest('[data-lang]');if(lg){LG=lg.dataset.lang;try{localStorage.setItem('mt-lang',LG)}catch(x){}render();drawBot();if(gateMode)showGate(gateMode,$('#gErr').textContent);if($('#lock').classList.contains('on'))showLock();return}
   const nv=T.closest('[data-v]');if(nv&&!T.closest('#frm')){const v=nv.dataset.v;if(v==='oedit'){openOEdit(null);return}if(v==='odet'&&draft){draft=null}view=v;openDone=null;sel=null;render();scrollTo(0,0);return}
   const nw=T.closest('[data-new]');if(nw){openForm(nw.dataset.new);return}
   const dy=T.closest('[data-day]');if(dy){sel=dy.dataset.day===today()?null:dy.dataset.day;render();return}
@@ -1027,7 +1031,7 @@ function botAsk(qs){if(!qs.trim())return;BOT.push({me:1,t:qs});BOT.push({me:0,t:
 
 /* ---------- lock ---------- */
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mt|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'mt|'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
-function showLock(){$('#lockLogo').innerHTML=logoSvg(64);$('#lockT').textContent=tx(brand().n);$('#pin').placeholder=t('enterPin');$('#lockB').textContent=t('unlock');$('#lockE').textContent='';try{sessionStorage.removeItem('mt-un')}catch(e){}$('#lock').classList.add('on');setTimeout(()=>$('#pin').focus(),50)}
+function showLock(){$('#lockLogo').innerHTML=logoSvg(64);$('#lockT').textContent=tx(brand().n);$('#pin').placeholder=t('enterPin');$('#lockB').textContent=t('unlock');$('#lockSub').textContent=t('enterPin');$('#lockBy').innerHTML=`${t('cred1')} <b>Suhaib Ahmed</b> ©`;$('#lockLang').innerHTML=langBtns();$('#lockE').textContent='';try{sessionStorage.removeItem('mt-un')}catch(e){}$('#lock').classList.add('on');setTimeout(()=>$('#pin').focus(),50)}
 function checkLock(){const p=cfg().pin;if(!p){$('#lock').classList.remove('on');return}let u=null;try{u=sessionStorage.getItem('mt-un')}catch(e){}if(u!==p)showLock()}
 
 /* ---------- notifications ---------- */
@@ -1057,7 +1061,7 @@ function drawIcon(){const c=document.createElement('canvas');c.width=c.height=25
 function nPanel(){const on=nOn();return `<div class="panel"><h3>🔔 ${t('notifT')}</h3><p class="sub" style="margin:0 0 8px">${on?t('notifOn'):t('notifOff')}</p><label>${t('before')}<select id="lead">${[0,5,10,15,30,60].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?m+' '+t('min'):t('onTime')}</option>`).join('')}</select></label><div class="acts">${on?'':`<button class="pri" id="nOn">${t('notifBtn')}</button>`}${INS==='available'?`<button id="inst">${t('install')}</button>`:''}<button id="nTest">${t('notifTest')}</button></div><p class="sub" style="margin:8px 0 0;font-size:12px">${t('notifNote')}</p></div>`}
 
 /* ---------- standalone: weather, license, customers, backup, owner summary, updates ---------- */
-const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.0.2',DEV={phone:'905308668226'};
+const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.1.0',DEV={phone:'905308668226'};
 const userName=()=>{const n=(lic()&&lic().n)||'';return n.trim().split(/\s+/)[0]||''};
 const WMO=c=>c===0?'clear':c<=2?'partly_cloudy':c===3?'cloudy':(c===45||c===48)?'fog':(c>=51&&c<=57)?'drizzle':(c===65||c===82)?'heavy_rain':((c>=61&&c<=67)||(c>=80&&c<=81))?'rain':((c>=71&&c<=77)||c===85||c===86)?'snow':c>=95?'thunderstorm':'cloudy';
 async function loadWx(force){const c=cfg().city||{n:'Mersin',ctry:'Türkiye',lat:36.8121,lon:34.6415},key=c.lat+','+c.lon;
@@ -1153,6 +1157,43 @@ function ownerSummary(co){const tt=today(),L=S.log.filter(l=>l.d===tt&&arr(l.cos
   if(O.length)s+=`\n\n📦 ${t('orders')}:\n`+O.map(o=>{const c=oCur(o),n=oNext(o);return `- ${o.name} (${oPct(o)}%): ${c?sLabel(o,c):t('st_new')}${n?' → '+sLabel(o,n):''}`}).join('\n');
   return s+`\n\n— ${tx(brand().n)}`}
 
+
+
+/* ---------- live view for company owners (manager only, Firebase) ---------- */
+const FB={apiKey:'AIzaSyBZsjtbgH7GkSHUSEaOiQrrz2nmpHgYZ04',authDomain:'mihwar-live.firebaseapp.com',projectId:'mihwar-live',appId:'1:22856660632:web:1d07cc3e486a8b8dee82ed'};
+const FBV='10.12.2';let LV={st:'off',user:null,db:null,last:{},tm:null,loading:null};
+const LT={liveT:['البث المباشر للمعلمين','Sahiplere canlı yayın','Live view for owners'],liveHint:['كل ما تعمله يظهر فوراً عند صاحب كل شركة، وكل واحد يرى شركته فقط.','Yaptığınız her şey anında şirket sahibine görünür; herkes yalnızca kendi şirketini görür.','Everything you do appears instantly for each owner; each sees only their company.'],
+ liveOn:['متصل ويبث الآن','Bağlı, yayında','Connected and live'],liveOff:['غير متصل','Bağlı değil','Not connected'],liveGo:['تسجيل الدخول بـ Google','Google ile giriş','Sign in with Google'],liveOut:['قطع الاتصال','Bağlantıyı kes','Disconnect'],
+ liveSend:['أرسل التطبيق','Uygulamayı gönder','Send app'],liveCopy:['نسخ الرابط','Bağlantıyı kopyala','Copy link'],liveCopied:['تم النسخ','Kopyalandı','Copied'],liveWrong:['هذا الحساب غير مسموح','Bu hesaba izin yok','This account is not allowed'],
+ liveMsg:['تطبيق متابعة شركتكم المباشر، افتحه وأضفه إلى الشاشة الرئيسية:','Şirketinizin canlı takip uygulaması, açıp ana ekrana ekleyin:','Your company live follow-up app — open it and add it to your home screen:']};
+const lt=k=>{const v=LT[k];return v?v[{ar:0,tr:1,en:2}[LG]||0]:k};
+function liveKeys(){const c=cfg();c.live=c.live||{};let ch=false;cosList().forEach(x=>{if(!c.live[x.k]){c.live[x.k]=x.k+'-'+uid()+uid()+uid();ch=true}});if(ch)try{localStorage.setItem('mh-board',JSON.stringify(S))}catch(e){}return c.live}
+const liveUrl=co=>APP_URL+'/owner.html?k='+encodeURIComponent(liveKeys()[co]);
+function loadJs(u){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=u;e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
+async function liveInit(){if(LV.loading)return LV.loading;LV.loading=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;
+  await loadJs(b+'firebase-app-compat.js');await loadJs(b+'firebase-auth-compat.js');await loadJs(b+'firebase-firestore-compat.js');
+  if(!firebase.apps.length)firebase.initializeApp(FB);LV.db=firebase.firestore();
+  try{await firebase.auth().getRedirectResult()}catch(e){}
+  firebase.auth().onAuthStateChanged(u=>{LV.user=u;LV.st=u?'on':'off';LV.last={};if(u)livePush(true);if(view==='set')render()})})();return LV.loading}
+async function liveLogin(){try{await liveInit();const pr=new firebase.auth.GoogleAuthProvider();try{await firebase.auth().signInWithPopup(pr)}catch(e){if(e&&/popup/.test(e.code||''))await firebase.auth().signInWithRedirect(pr);else throw e}}catch(e){toast(lt('liveWrong'))}}
+async function liveLogout(){try{await liveInit();await firebase.auth().signOut()}catch(e){}render()}
+function livePush(now){if(!isAdmin()||!LV.user||!LV.db)return;clearTimeout(LV.tm);LV.tm=setTimeout(async()=>{const keys=liveKeys();
+  for(const x of cosList()){const d=ownerData(x.k);const j=JSON.stringify({...d,at:''});if(LV.last[x.k]===j)continue;
+   try{await LV.db.collection('live').doc(keys[x.k]).set(JSON.parse(JSON.stringify(d)));LV.last[x.k]=j}catch(e){if(e&&e.code==='permission-denied'){toast(lt('liveWrong'));return}}}},now?50:1500)}
+function livePanel(){const on=LV.st==='on';
+  return `<div class="panel"><h3>📡 ${lt('liveT')}</h3><p class="sub" style="margin:0 0 8px">${lt('liveHint')}</p>
+  <p style="margin:0 0 10px"><span class="badge" style="--bc:${on?'var(--on)':'var(--red)'}">${on?'● '+lt('liveOn'):lt('liveOff')}</span>${on&&LV.user?` <small dir="ltr">${esc(LV.user.email||'')}</small>`:''}</p>
+  ${on?cosList().map(x=>`<div class="acts" style="margin:0 0 8px;align-items:center"><b style="flex:1;color:${esc(x.c)}">${esc(coName(x.k))}</b><button type="button" data-lsend="${esc(x.k)}" class="pri">${ic('wa',16)} ${lt('liveSend')}</button><button type="button" data-lcopy="${esc(x.k)}">${lt('liveCopy')}</button></div>`).join('')+`<button type="button" id="liveOut">${lt('liveOut')}</button>`
+   :`<button type="button" id="liveGo" class="pri">${lt('liveGo')}</button>`}</div>`}
+/* owner view link: a read-only snapshot of one company, sent by WhatsApp */
+function ownerData(co){const tt=today(),L=S.log.filter(l=>l.d===tt&&arr(l.cos).includes(co)),I=open().filter(i=>cosOf(i).includes(co)&&i.due<=tt).sort(byT),O=S.orders.filter(o=>o.buyer===co&&oState(o)!=='done');
+  return {v:1,co,lg:LG,at:tt+' '+hhmm(),b:tx(brand().n),cos:cosList().map(x=>({k:x.k,n:coName(x.k),c:x.c})),
+    done:L.map(l=>[l.tm||'',l.t+(l.r?' ('+l.r+')':'')]),
+    open:I.map(i=>[i.tm||'',i.t,i.due<tt?sday(i.due):'']),
+    ord:O.map(o=>{const c=oCur(o),n=oNext(o),du=oDue(o);return {n:o.name,no:o.no||'',p:oPct(o),c:c?sLabel(o,c):t('st_new'),x:n?sLabel(o,n):'',d:du?sday(du):'',s:STG(o).map(k=>sdone(o,k)?SD[k][0]:'')}}),
+    L:{done:t('ownDone'),open:t('ownOpen'),ord:t('orders'),late:t('late'),none:'—',next:'→'}}}
+async function ownerLink(co){const raw=new TextEncoder().encode(JSON.stringify(ownerData(co)));const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';z.forEach(x=>b+=String.fromCharCode(x));
+  return APP_URL+'/owner.html#d='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* backup */
 function backupOut(){try{const b=new Blob([JSON.stringify({app:'mihwar',v:APP_VERSION,at:new Date().toISOString(),data:S})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mihwar-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast(t('bkDone'))}catch(e){toast(t('copyFail'))}}
 function backupIn(file){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result),d=j.data||j;if(!d||!Array.isArray(d.items))throw 0;S=norm(d);save();syncCos();toast(t('bkIn'));runGate();render()}catch(e){toast(t('bkBad'))}};fr.readAsText(file)}
@@ -1173,7 +1214,7 @@ async function doUpdate(){try{if(window.caches){const ks=await caches.keys();awa
 if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nf');
 try{const l=localStorage.getItem('mh-board');if(l)S=norm(JSON.parse(l))}catch(e){}
 async function linkRestore(){const h=location.hash;if(!h.startsWith('#r='))return;try{const b=atob(h.slice(3).replace(/-/g,'+').replace(/_/g,'/'));const u=Uint8Array.from(b,c=>c.charCodeAt(0));const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();const j=JSON.parse(txt),d=j.data||j;if(!d||!Array.isArray(d.items))throw 0;S=norm(d);save();syncCos();history.replaceState(null,'',location.pathname);toast(t('bkIn'));runGate();render()}catch(e){history.replaceState(null,'',location.pathname);toast(t('bkBad'))}}
-render();drawBot();runGate();linkRestore();
+render();drawBot();runGate();linkRestore();setTimeout(()=>{if(isAdmin()&&location.protocol.startsWith('http'))liveInit().catch(()=>{})},1500);setInterval(()=>livePush(),300000);if(location.protocol==='file:')window.__ol=ownerLink;
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=hhmm()},15000);
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();if(view!=='oedit')render()}},60000);
 setInterval(tick,30000);setTimeout(tick,3000);
