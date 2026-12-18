@@ -256,7 +256,7 @@ html.nf .bnav{bottom:64px;border-radius:14px 14px 0 0}html.nf main{padding-botto
 <div id="gPw" style="display:grid;gap:10px" hidden><p class="gs" id="gPwSub"></p><input id="gP1" type="password" autocomplete="new-password"><input id="gP2" type="password" autocomplete="new-password"><button class="pri" id="gPwGo" type="button"></button><p class="ge" id="gErr2"></p></div>
 <div class="upd" data-upd hidden>✨ <span>نسخة جديدة · Yeni sürüm</span><button type="button" data-updgo>⟳</button></div>
 <p class="gby" id="gby"></p><div id="glang"></div></form></div>
-<input type="file" id="bkFile" accept=".json,application/json" hidden>
+<input type="file" id="bkFile" hidden>
 <div class="upd updtop" data-upd hidden>✨ <span id="updT">نسخة جديدة متاحة</span><button type="button" data-updgo>تحديث</button></div>
 <div class="lock" id="lock"><form id="lockf"><div id="lockLogo"></div><h2 id="lockT" style="margin:0"></h2><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"><button class="pri" id="lockB"></button><p id="lockE" style="color:#ff8a8a;margin:0;min-height:1.5em"></p></form></div>
 <datalist id="dl-cats"></datalist><datalist id="dl-docs"><option value="Teşvik Belgesi"><option value="DİİB Belgesi"><option value="İşyeri açma ruhsatı"><option value="Kapasite raporu"><option value="Yangın sigortası"><option value="ISO sertifikası"><option value="Araç muayenesi"></datalist>
@@ -1057,7 +1057,7 @@ function drawIcon(){const c=document.createElement('canvas');c.width=c.height=25
 function nPanel(){const on=nOn();return `<div class="panel"><h3>🔔 ${t('notifT')}</h3><p class="sub" style="margin:0 0 8px">${on?t('notifOn'):t('notifOff')}</p><label>${t('before')}<select id="lead">${[0,5,10,15,30,60].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?m+' '+t('min'):t('onTime')}</option>`).join('')}</select></label><div class="acts">${on?'':`<button class="pri" id="nOn">${t('notifBtn')}</button>`}${INS==='available'?`<button id="inst">${t('install')}</button>`:''}<button id="nTest">${t('notifTest')}</button></div><p class="sub" style="margin:8px 0 0;font-size:12px">${t('notifNote')}</p></div>`}
 
 /* ---------- standalone: weather, license, customers, backup, owner summary, updates ---------- */
-const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.0.1',DEV={phone:'905308668226'};
+const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.0.2',DEV={phone:'905308668226'};
 const userName=()=>{const n=(lic()&&lic().n)||'';return n.trim().split(/\s+/)[0]||''};
 const WMO=c=>c===0?'clear':c<=2?'partly_cloudy':c===3?'cloudy':(c===45||c===48)?'fog':(c>=51&&c<=57)?'drizzle':(c===65||c===82)?'heavy_rain':((c>=61&&c<=67)||(c>=80&&c<=81))?'rain':((c>=71&&c<=77)||c===85||c===86)?'snow':c>=95?'thunderstorm':'cloudy';
 async function loadWx(force){const c=cfg().city||{n:'Mersin',ctry:'Türkiye',lat:36.8121,lon:34.6415},key=c.lat+','+c.lon;
@@ -1172,7 +1172,8 @@ async function doUpdate(){try{if(window.caches){const ks=await caches.keys();awa
 /* ---------- boot ---------- */
 if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nf');
 try{const l=localStorage.getItem('mh-board');if(l)S=norm(JSON.parse(l))}catch(e){}
-render();drawBot();runGate();
+async function linkRestore(){const h=location.hash;if(!h.startsWith('#r='))return;try{const b=atob(h.slice(3).replace(/-/g,'+').replace(/_/g,'/'));const u=Uint8Array.from(b,c=>c.charCodeAt(0));const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();const j=JSON.parse(txt),d=j.data||j;if(!d||!Array.isArray(d.items))throw 0;S=norm(d);save();syncCos();history.replaceState(null,'',location.pathname);toast(t('bkIn'));runGate();render()}catch(e){history.replaceState(null,'',location.pathname);toast(t('bkBad'))}}
+render();drawBot();runGate();linkRestore();
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=hhmm()},15000);
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();if(view!=='oedit')render()}},60000);
 setInterval(tick,30000);setTimeout(tick,3000);
