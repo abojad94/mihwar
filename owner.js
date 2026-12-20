@@ -1,5 +1,5 @@
 (()=>{
-const V='1.3.0-2f1540';
+const V='1.4.0-08001a';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL=c=>typeof c==='string'&&/^#[0-9a-f]{3,8}$/i.test(c)?c:'';
@@ -9,10 +9,11 @@ const KEY=/^[A-Za-z0-9_-]{4,100}$/;
 function clean(D){if(!D||typeof D!=='object')return null;
 const cos=arr(D.cos).slice(0,20).filter(x=>x&&typeof x==='object').map(x=>({k:str(x.k,40),n:str(x.n,80),c:COL(x.c)||'#1fb58f'}));
 if(!cos.length)return null;
+const mine=cos.filter(x=>x.k===str(D.co,40));
 const L={},Lin=D.L&&typeof D.L==='object'?D.L:{};for(const k of['done','open','late','ord','none','next','hist','hs','res','plan','who','note','rep'])L[k]=str(Lin[k],60);
 const row=x=>{x=arr(x&&x.r||x);return[str(x[0],12),str(x[1],400),str(x[2],40)]};
 const it=x=>({h:str(x.h,12),t:str(x.t,400),y:str(x.y,40),r:str(x.r,600),rl:!!x.rl,w:str(x.w,160),o:str(x.o,1000),rp:str(x.rp,200),p:str(x.p,60),l:!!x.l}),objs=(v,n)=>arr(v).filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,n);
-return{cos,co:str(D.co,40),hist:Array.isArray(D.hist)?objs(D.hist,40).map(g=>({d:str(g.d,10),n:str(g.n,80),x:objs(g.x,400).map(it)})):null,opn:Array.isArray(D.opn)?objs(D.opn,300).map(it):null,b:str(D.b,60),lg:['ar','tr','en'].includes(D.lg)?D.lg:'ar',at:str(D.at,60),L,
+return{cos:mine,co:str(D.co,40),hist:Array.isArray(D.hist)?objs(D.hist,40).map(g=>({d:str(g.d,10),n:str(g.n,80),x:objs(g.x,400).map(it)})):null,opn:Array.isArray(D.opn)?objs(D.opn,300).map(it):null,b:str(D.b,60),lg:['ar','tr','en'].includes(D.lg)?D.lg:'ar',at:str(D.at,60),L,
 done:arr(D.done).slice(0,300).map(row),open:arr(D.open).slice(0,300).map(row),
 ord:arr(D.ord).slice(0,300).filter(o=>o&&typeof o==='object').map(o=>({n:str(o.n,160),no:str(o.no,30),c:str(o.c,80),x:str(o.x,80),d:str(o.d,40),p:Math.max(0,Math.min(100,Math.round(+o.p||0))),s:arr(o.s).slice(0,24).map(COL)}))}}
 const credit=`<p class="f">تصميم وتطوير <b>Suhaib Ahmed</b> · <a href="tel:+905308668226" dir="ltr">0530 866 8226</a> · <a href="mailto:suhaib.abojad.2628@gmail.com" dir="ltr">suhaib.abojad.2628@gmail.com</a></p>`;
@@ -30,7 +31,6 @@ h.style.setProperty('--c',me.c);h.lang=D.lg;h.dir=D.lg==='ar'?'rtl':'ltr';
 $('#brand').textContent=D.b||'مِحوَر';document.title=(D.b||'مِحوَر')+(me.n?' — '+me.n:'');
 const late=D.open.filter(i=>i[2]).length;
 $('#app').innerHTML=
-`<div class="tabs">${D.cos.map(x=>x.k===D.co?`<span class="tab on">${esc(x.n)}</span>`:`<span class="tab">🔒 ${esc(x.n)}</span>`).join('')}</div>`+
 `<h1>${esc(me.n)}</h1><p class="sub" dir="auto">${esc(D.at)}</p>`+
 `<div class="k"><div><b>${D.done.length}</b><span>${esc(L.done)}</span></div><div><b>${D.open.length}</b><span>${esc(L.open)}</span></div><div><b${late?' class="r"':''}>${late}</b><span>${esc(L.late)}</span></div><div><b>${D.ord.length}</b><span>${esc(L.ord)}</span></div></div>`+
 (D.hist&&D.opn?`<div class="g"><div class="p"><h2>${esc(L.hist)}${L.hs?` <small>${esc(L.hs)}</small>`:''}</h2>${histHtml(D,L)}</div><div class="p"><h2>${esc(L.open)}</h2>${D.opn.length?D.opn.map(x=>openIt(x,L)).join(''):`<p class="e">${esc(L.none)}</p>`}</div></div>`:
