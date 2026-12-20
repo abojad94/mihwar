@@ -1,4 +1,4 @@
-MHreg('adm','1.2.2-d77429',A=>{
+MHreg('adm','1.2.3-fed19f',A=>{
 const{$,t,tx,esc,ic,num,money,sec,isOpen,OPEN,uid,toast,coName,coPills,cosList,cfg,save,brand,leftDays,fmtD,dayStr,dayStart,render,askConfirm,copyTxt,isAdmin,ownerData,waTo,phoneIntl,
 IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode}=A;
 const DAY=864e5;
@@ -58,9 +58,9 @@ return`<div class="top"><div><h1>${t('cust')}</h1><p class="sub">${t('custSub')}
   ${sec('clist',t('cust')+' '+pill,L.length,L.length?L.map(custRow).join(''):`<div class="empty">${t('cNone')}</div>`,true)}`}
 function keyPanel(){return`<div class="panel"><h3>🔑 ${t('keyT')}</h3>${KEY?`<p class="sub" style="margin:0">${t('keyOn')}</p>`:`<p class="sub" style="margin:0 0 8px">${t('keyOff')}</p><button id="keyImp" class="pri">${t('keyImp')}</button>`}</div>`}
 const FB={apiKey:'AIzaSyBZsjtbgH7GkSHUSEaOiQrrz2nmpHgYZ04',authDomain:'mihwar-live.firebaseapp.com',projectId:'mihwar-live',appId:'1:22856660632:web:1d07cc3e486a8b8dee82ed'};
-const FBV='10.12.2';let LV={st:'off',user:null,db:null,last:{},tm:null,loading:null};
+const FBV='10.12.2';let LV={st:'off',user:null,db:null,last:{},tm:null,loading:null,sent:0,err:false};
 const LT={liveT:['البث المباشر للمعلمين','Sahiplere canlı yayın','Live view for owners'],liveHint:['كل ما تعمله يظهر فوراً عند صاحب كل شركة، وكل واحد يرى شركته فقط.','Yaptığınız her şey anında şirket sahibine görünür; herkes yalnızca kendi şirketini görür.','Everything you do appears instantly for each owner; each sees only their company.'],
-liveOn:['متصل ويبث الآن','Bağlı, yayında','Connected and live'],liveOff:['غير متصل','Bağlı değil','Not connected'],liveGo:['تسجيل الدخول بـ Google','Google ile giriş','Sign in with Google'],liveOut:['قطع الاتصال','Bağlantıyı kes','Disconnect'],
+liveOn:['متصل ويبث الآن','Bağlı, yayında','Connected and live'],liveErr:['متصل، لكن آخر تقرير لم يُرسل','Bağlı, ama son rapor gönderilemedi','Connected, but the last report was not sent'],liveSent:['آخر إرسال','Son gönderim','Last sent'],liveOff:['غير متصل','Bağlı değil','Not connected'],liveGo:['تسجيل الدخول بـ Google','Google ile giriş','Sign in with Google'],liveOut:['قطع الاتصال','Bağlantıyı kes','Disconnect'],
 liveSend:['أرسل التطبيق','Uygulamayı gönder','Send app'],liveCopy:['نسخ الرابط','Bağlantıyı kopyala','Copy link'],liveCopied:['تم النسخ','Kopyalandı','Copied'],liveWrong:['هذا الحساب غير مسموح','Bu hesaba izin yok','This account is not allowed'],
 liveMsg:['تطبيق متابعة شركتكم المباشر، افتحه وأضفه إلى الشاشة الرئيسية:','Şirketinizin canlı takip uygulaması, açıp ana ekrana ekleyin:','Your company live follow-up app — open it and add it to your home screen:']};
 const lt=k=>{const v=LT[k];return v?v[{ar:0,tr:1,en:2}[A.LG]||0]:k};
@@ -76,14 +76,17 @@ firebase.auth().onAuthStateChanged(u=>{LV.user=u;LV.st=u?'on':'off';LV.last={};i
 LV.loading.catch(()=>{LV.loading=null});return LV.loading}
 async function liveLogin(){try{await liveInit();const pr=new firebase.auth.GoogleAuthProvider();try{await firebase.auth().signInWithPopup(pr)}catch(e){if(e&&/popup/.test(e.code||''))await firebase.auth().signInWithRedirect(pr);else throw e}}catch(e){toast(lt('liveWrong'))}}
 async function liveLogout(){try{await liveInit();await firebase.auth().signOut()}catch(e){}render()}
-function livePush(now){if(!isAdmin()||!LV.user||!LV.db)return;clearTimeout(LV.tm);LV.tm=setTimeout(async()=>{const keys=liveKeys();
-for(const x of cosList()){const d=ownerData(x.k);const j=JSON.stringify({...d,at:''});if(LV.last[x.k]===j)continue;
-try{await LV.db.collection('live').doc(keys[x.k]).set(JSON.parse(JSON.stringify(d)));LV.last[x.k]=j}catch(e){if(e&&e.code==='permission-denied'){toast(lt('liveWrong'));return}}}},now?50:1500)}
+const pack=d=>({...d,done:d.done.map(r=>({r})),open:d.open.map(r=>({r}))});
+const liveSt=()=>{const on=LV.st==='on',bad=!on||LV.err;return`<span class="badge" style="--bc:${bad?'var(--red)':'var(--on)'}">${!on?lt('liveOff'):LV.err?'⚠ '+lt('liveErr'):'● '+lt('liveOn')}</span>${on&&LV.sent?` <small>${lt('liveSent')} <bdi dir="ltr">${new Date(LV.sent).toTimeString().slice(0,5)}</bdi></small>`:''}${on&&LV.user?` <small dir="ltr">${esc(LV.user.email||'')}</small>`:''}`};
+function livePush(now){if(!isAdmin()||!LV.user||!LV.db)return;clearTimeout(LV.tm);LV.tm=setTimeout(async()=>{const keys=liveKeys();let bad=false;
+for(const x of cosList()){try{const d=ownerData(x.k);const j=JSON.stringify({...d,at:''});if(LV.last[x.k]===j)continue;
+await LV.db.collection('live').doc(keys[x.k]).set(JSON.parse(JSON.stringify(pack(d))));LV.last[x.k]=j;LV.sent=Date.now()}catch(e){console.warn('live',e);bad=true;if(e&&e.code==='permission-denied'){toast(lt('liveWrong'));break}}}
+LV.err=bad;const el=$('#liveSt');if(el)el.innerHTML=liveSt()},now?50:1500)}
 async function liveRotate(k){if(!(await askConfirm(t('lRot'),t('lRotAsk'),t('lRot'))))return;const c=cfg();c.live=c.live||{};const old=c.live[k];c.live[k]=k+'-'+rnd();save();
 if(old&&LV.db&&LV.user){try{await LV.db.collection('live').doc(old).delete()}catch(e){}}LV.last={};livePush(true);render();toast(t('lRotDone'))}
 function livePanel(){const on=LV.st==='on';
 return`<div class="panel"><h3>📡 ${lt('liveT')}</h3><p class="sub" style="margin:0 0 8px">${lt('liveHint')}</p>
-  <p style="margin:0 0 10px"><span class="badge" style="--bc:${on?'var(--on)':'var(--red)'}">${on?'● '+lt('liveOn'):lt('liveOff')}</span>${on&&LV.user?` <small dir="ltr">${esc(LV.user.email||'')}</small>`:''}</p>
+  <p id="liveSt" style="margin:0 0 10px">${liveSt()}</p>
   ${on?cosList().map(x=>`<div class="acts" style="margin:0 0 8px;align-items:center"><b style="flex:1;color:${esc(x.c)}">${esc(coName(x.k))}</b><button type="button" data-lsend="${esc(x.k)}" class="pri">${ic('wa',16)} ${lt('liveSend')}</button><button type="button" data-lcopy="${esc(x.k)}">${lt('liveCopy')}</button><button type="button" data-lrot="${esc(x.k)}">${t('lRot')}</button></div>`).join('')+`<button type="button" id="liveOut">${lt('liveOut')}</button>`
 :`<button type="button" id="liveGo" class="pri">${lt('liveGo')}</button>`}</div>`}
 function click(T){

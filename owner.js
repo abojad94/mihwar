@@ -1,5 +1,5 @@
 (()=>{
-const V='1.2.2-d77429';
+const V='1.2.3-fed19f';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL=c=>typeof c==='string'&&/^#[0-9a-f]{3,8}$/i.test(c)?c:'';
@@ -10,7 +10,7 @@ function clean(D){if(!D||typeof D!=='object')return null;
 const cos=arr(D.cos).slice(0,20).filter(x=>x&&typeof x==='object').map(x=>({k:str(x.k,40),n:str(x.n,80),c:COL(x.c)||'#1fb58f'}));
 if(!cos.length)return null;
 const L={},Lin=D.L&&typeof D.L==='object'?D.L:{};for(const k of['done','open','late','ord','none','next'])L[k]=str(Lin[k],60);
-const row=x=>{x=arr(x);return[str(x[0],12),str(x[1],400),str(x[2],40)]};
+const row=x=>{x=arr(x&&x.r||x);return[str(x[0],12),str(x[1],400),str(x[2],40)]};
 return{cos,co:str(D.co,40),b:str(D.b,60),lg:['ar','tr','en'].includes(D.lg)?D.lg:'ar',at:str(D.at,60),L,
 done:arr(D.done).slice(0,300).map(row),open:arr(D.open).slice(0,300).map(row),
 ord:arr(D.ord).slice(0,300).filter(o=>o&&typeof o==='object').map(o=>({n:str(o.n,160),no:str(o.no,30),c:str(o.c,80),x:str(o.x,80),d:str(o.d,40),p:Math.max(0,Math.min(100,Math.round(+o.p||0))),s:arr(o.s).slice(0,24).map(COL)}))}}
