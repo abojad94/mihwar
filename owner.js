@@ -1,5 +1,5 @@
 (()=>{
-const V='1.2.1-bf92db';
+const V='1.2.2-d77429';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL=c=>typeof c==='string'&&/^#[0-9a-f]{3,8}$/i.test(c)?c:'';
