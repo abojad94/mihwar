@@ -1,4 +1,4 @@
-MHreg('adm','1.2.3-fed19f',A=>{
+MHreg('adm','1.3.0-2f1540',A=>{
 const{$,t,tx,esc,ic,num,money,sec,isOpen,OPEN,uid,toast,coName,coPills,cosList,cfg,save,brand,leftDays,fmtD,dayStr,dayStart,render,askConfirm,copyTxt,isAdmin,ownerData,waTo,phoneIntl,
 IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode}=A;
 const DAY=864e5;
@@ -59,7 +59,7 @@ return`<div class="top"><div><h1>${t('cust')}</h1><p class="sub">${t('custSub')}
 function keyPanel(){return`<div class="panel"><h3>🔑 ${t('keyT')}</h3>${KEY?`<p class="sub" style="margin:0">${t('keyOn')}</p>`:`<p class="sub" style="margin:0 0 8px">${t('keyOff')}</p><button id="keyImp" class="pri">${t('keyImp')}</button>`}</div>`}
 const FB={apiKey:'AIzaSyBZsjtbgH7GkSHUSEaOiQrrz2nmpHgYZ04',authDomain:'mihwar-live.firebaseapp.com',projectId:'mihwar-live',appId:'1:22856660632:web:1d07cc3e486a8b8dee82ed'};
 const FBV='10.12.2';let LV={st:'off',user:null,db:null,last:{},tm:null,loading:null,sent:0,err:false};
-const LT={liveT:['البث المباشر للمعلمين','Sahiplere canlı yayın','Live view for owners'],liveHint:['كل ما تعمله يظهر فوراً عند صاحب كل شركة، وكل واحد يرى شركته فقط.','Yaptığınız her şey anında şirket sahibine görünür; herkes yalnızca kendi şirketini görür.','Everything you do appears instantly for each owner; each sees only their company.'],
+const LT={liveT:['البث المباشر للمعلمين','Sahiplere canlı yayın','Live view for owners'],liveHint:['كل ما تعمله يظهر فوراً عند صاحب كل شركة: اسم المهمة، التاريخ والوقت، ماذا حدث، مع من، والملاحظات. كل واحد يرى شركته فقط، وأرقام الهواتف لا تظهر.','Yaptığınız her şey anında şirket sahibine görünür: görev adı, tarih ve saat, ne olduğu, kiminle ve notlar. Herkes yalnızca kendi şirketini görür; telefon numaraları görünmez.','Everything you do appears instantly for each owner: task name, date and time, what happened, with whom, and notes. Each sees only their company; phone numbers are not shown.'],
 liveOn:['متصل ويبث الآن','Bağlı, yayında','Connected and live'],liveErr:['متصل، لكن آخر تقرير لم يُرسل','Bağlı, ama son rapor gönderilemedi','Connected, but the last report was not sent'],liveSent:['آخر إرسال','Son gönderim','Last sent'],liveOff:['غير متصل','Bağlı değil','Not connected'],liveGo:['تسجيل الدخول بـ Google','Google ile giriş','Sign in with Google'],liveOut:['قطع الاتصال','Bağlantıyı kes','Disconnect'],
 liveSend:['أرسل التطبيق','Uygulamayı gönder','Send app'],liveCopy:['نسخ الرابط','Bağlantıyı kopyala','Copy link'],liveCopied:['تم النسخ','Kopyalandı','Copied'],liveWrong:['هذا الحساب غير مسموح','Bu hesaba izin yok','This account is not allowed'],
 liveMsg:['تطبيق متابعة شركتكم المباشر، افتحه وأضفه إلى الشاشة الرئيسية:','Şirketinizin canlı takip uygulaması, açıp ana ekrana ekleyin:','Your company live follow-up app — open it and add it to your home screen:']};

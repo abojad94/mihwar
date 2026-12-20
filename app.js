@@ -16,7 +16,7 @@ allLink:['الكل','Tümü','All'],save:['حفظ','Kaydet','Save'],cancel:['إ�
 nextDue:['تم ✓ — الموعد القادم','Tamam ✓ — sonraki','Done ✓ — next'],postponed:['أُجّلت للغد','Yarına ertelendi','Moved to tomorrow'],
 upcomingSub:['كل المتابعات بعد اليوم','Bugünden sonraki tüm takipler','All follow-ups after today'],noUpcoming:['لا توجد متابعات قادمة.','Yaklaşan takip yok.','No upcoming follow-ups.'],
 task:['مهمة','görev','task'],tasks:['مهمة','görev','tasks'],
-fWhat:['المطلوب','Yapılacak','What'],fCo:['الشركة','Şirket','Company'],fType:['النوع','Tür','Type'],fWho:['مع من؟','Kiminle?','With whom?'],fPhone:['الهاتف','Telefon','Phone'],fDate:['التاريخ','Tarih','Date'],fTime:['الساعة','Saat','Time'],fRep:['التكرار','Tekrar','Repeat'],fUrg:['عاجل','Acil','Urgent'],fDays:['في أي أيام؟','Hangi günler?','Which days?'],fMdays:['أي أيام من الشهر؟','Ayın hangi günleri?','Which days of the month?'],fDates:['اختر التواريخ','Tarihleri seçin','Pick dates'],fNote:['ملاحظات','Notlar','Notes'],add:['أضف','Ekle','Add'],noDates:['لم تُختر تواريخ بعد','Henüz tarih yok','No dates yet'],lastDayNote:['إن لم يوجد اليوم في الشهر (مثل 31) يكون آخر يوم','Ayda o gün yoksa (31 gibi) son gün','If the month lacks the day (e.g. 31) the last day is used'],
+fWhat:['المطلوب','Yapılacak','What'],fCo:['الشركة','Şirket','Company'],cosSep:['عند اختيار أكثر من شركة تُنشأ مهمة منفصلة لكل شركة.','Birden fazla şirket seçerseniz her şirkete ayrı görev açılır.','Picking several companies makes a separate task for each.'],fType:['النوع','Tür','Type'],fWho:['مع من؟','Kiminle?','With whom?'],fPhone:['الهاتف','Telefon','Phone'],fDate:['التاريخ','Tarih','Date'],fTime:['الساعة','Saat','Time'],fRep:['التكرار','Tekrar','Repeat'],fUrg:['عاجل','Acil','Urgent'],fDays:['في أي أيام؟','Hangi günler?','Which days?'],fMdays:['أي أيام من الشهر؟','Ayın hangi günleri?','Which days of the month?'],fDates:['اختر التواريخ','Tarihleri seçin','Pick dates'],fNote:['ملاحظات','Notlar','Notes'],add:['أضف','Ekle','Add'],noDates:['لم تُختر تواريخ بعد','Henüz tarih yok','No dates yet'],lastDayNote:['إن لم يوجد اليوم في الشهر (مثل 31) يكون آخر يوم','Ayda o gün yoksa (31 gibi) son gün','If the month lacks the day (e.g. 31) the last day is used'],
 taskNew:['متابعة جديدة','Yeni takip','New follow-up'],taskEdit:['تعديل المتابعة','Takibi düzenle','Edit follow-up'],
 docNew:['وثيقة جديدة','Yeni belge','New document'],docEdit:['تعديل الوثيقة','Belgeyi düzenle','Edit document'],docName:['اسم الوثيقة / الرخصة','Belge / ruhsat adı','Document / licence'],docExp:['تاريخ الانتهاء','Bitiş tarihi','Expiry date'],docWho:['المسؤول / المكتب','Sorumlu / ofis','Responsible / office'],
 docsSub:['الشهادات والرخص والتأمينات مع تاريخ انتهائها','Belgeler, ruhsatlar ve sigortalar, bitiş tarihleriyle','Certificates, licences and insurance with expiry dates'],docsEmpty:['سجّل هنا Teşvik Belgesi وDİİB والرخص، وتصلك تنبيهات قبل انتهائها بشهر.','Teşvik, DİİB ve ruhsatları buraya kaydedin; bir ay önceden uyarı alın.','Add Teşvik, DİİB and licences here; you’ll be warned a month ahead.'],
@@ -86,7 +86,7 @@ trialBar:['نسخة تجربة · باقٍ','Deneme · kalan','Trial · left'],h
 cust:['العملاء','Müşteriler','Customers'],custSub:['أكواد التجربة والاشتراك ومتابعة كل عميل — تراها أنت فقط','Deneme ve abonelik kodları — yalnızca siz görürsünüz','Trial and subscription codes — only you see this'],cSubs:['مشتركون','Aboneler','Subscribed'],cTrials:['تجربة جارية','Denemede','On trial'],cPaid:['المدفوع','Ödenen','Paid'],cNew:['عميل جديد أو كود جديد','Yeni müşteri veya kod','New customer or code'],cAmt:['المبلغ المدفوع (اختياري)','Ödenen tutar (isteğe bağlı)','Amount paid (optional)'],cGenT:['كود تجربة 3 أيام','3 günlük deneme kodu','3-day trial code'],cNone:['لا عملاء بعد. أنشئ أول كود من الأعلى.','Henüz müşteri yok.','No customers yet.'],
 cSoon:['قرب الانتهاء · باقٍ','Bitmek üzere ·','Ending ·'],cSub:['مشترك','Abone','Subscribed'],cSubOver:['اشتراك منتهٍ','Abonelik bitti','Subscription ended'],cTrial:['تجربة','Deneme','Trial'],cTrialOver:['تجربة منتهية','Deneme bitti','Trial ended'],cAdded:['أول تسجيل','İlk kayıt','Added'],cTrialEnd:['نهاية التجربة','Deneme sonu','Trial end'],cSubFrom:['بداية الاشتراك','Abonelik başı','Sub start'],cSubTo:['نهاية الاشتراك','Abonelik sonu','Sub end'],cSendT:['أرسل كود التجربة','Deneme kodunu gönder','Send trial code'],cSendS:['أرسل كود الاشتراك','Abonelik kodunu gönder','Send subscription code'],cPaidSub:['دفع ✓ اشتراك','Ödendi ✓ abonelik','Paid ✓ subscribe'],cNewTrial:['تجربة جديدة','Yeni deneme','New trial'],cCodeFor:['الكود لـ','Kod:','Code for'],
 mHi:['أهلاً','Merhaba','Hello'],mTrial1:['هذا رابط برنامج','Programın bağlantısı','Here is the link to'],mTrial2:['لتجربته 3 أيام مجاناً:','— 3 gün ücretsiz deneyin:','— try it free for 3 days:'],mCode:['الكود','Kod','Code'],mThanks:['شكراً لاشتراكك في','Aboneliğiniz için teşekkürler:','Thanks for subscribing to'],mValid:['صالح حتى','Geçerlilik','Valid until'],
-ownSum:['ملخص اليوم لصاحب الشركة','Şirket sahibine günlük özet','Daily summary to the owner'],ownDone:['أُنجز اليوم','Bugün yapılanlar','Done today'],ownOpen:['متابعات مفتوحة','Açık takipler','Open follow-ups'],ownPh:['هاتف صاحب الشركة (واتساب)','Şirket sahibinin telefonu (WhatsApp)','Owner’s phone (WhatsApp)'],
+ownSum:['ملخص اليوم لصاحب الشركة','Şirket sahibine günlük özet','Daily summary to the owner'],ownDone:['أُنجز اليوم','Bugün yapılanlar','Done today'],ownHist:['المهام المنجزة','Tamamlanan görevler','Completed tasks'],ownHistS:['آخر 30 يوماً','Son 30 gün','Last 30 days'],ownRes:['ماذا حدث','Ne oldu','What happened'],ownPlan:['كان موعدها','Planlanan tarih','Was due'],ownWho:['مع','Kiminle','With'],ownOpen:['متابعات مفتوحة','Açık takipler','Open follow-ups'],ownPh:['هاتف صاحب الشركة (واتساب)','Şirket sahibinin telefonu (WhatsApp)','Owner’s phone (WhatsApp)'],
 bkT:['النسخة الاحتياطية','Yedekleme','Backup'],bkHint:['بياناتك محفوظة على هذا الجهاز فقط. نزّل نسخة احتياطية كل أسبوع، وأرجعها عند تغيير الهاتف.','Verileriniz yalnızca bu cihazda. Her hafta yedek indirin.','Your data lives on this device only. Download a backup weekly.'],bkOut:['نزّل نسخة احتياطية','Yedek indir','Download backup'],bkInB:['أرجع نسخة','Yedeği geri yükle','Restore backup'],bkDone:['نزلت النسخة ✓','Yedek indirildi ✓','Backup saved ✓'],bkIn:['رجعت النسخة ✓','Yedek geri yüklendi ✓','Backup restored ✓'],bkBad:['هذا الملف ليس نسخة من مِحوَر','Bu dosya bir yedek değil','Not a backup file'],
 cityT:['مدينة الطقس','Hava durumu şehri','Weather city'],cityNo:['لم أجد هذه المدينة','Şehir bulunamadı','City not found'],cityGo:['حفظ','Kaydet','Save'],mOpened:['فُتح تطبيق البريد ✓ اضغط إرسال هناك','E-posta uygulaması açıldı ✓ oradan gönderin','Mail app opened ✓ press send there'],mOpenApp:['افتح في البريد وأرسل','Postada aç ve gönder','Open in mail & send'],imgDl:['نزّل الصورة لإرفاقها','Görseli indir ve ekle','Download image to attach'],
 pickT:['اختر الشركة التي تريد العمل عليها','Çalışacağınız şirketi seçin','Choose the company to work on'],switchCo:['تبديل الشركة','Şirket değiştir','Switch company'],pick:['الرئيسية','Ana sayfa','Home'],
@@ -217,7 +217,7 @@ o.items=recs(d.items,'t who ph tm rep ty note','due doneAt').map(i=>{const a=arr
 if(i.tm&&!/^\d\d:\d\d$/.test(i.tm))i.tm='';if(i.rep)i.rep=oneOf(i.rep,REPK,'');if(i.ty&&!own(TYC,i.ty))i.ty='other';
 each('rd md',i,v=>arr(v).map(Number).filter(n=>n>=0&&n<=31));each('dl',i,v=>arr(v).filter(okDate));return i});
 o.sup=recs(d.sup,'n what co ph mail note').map(s=>{each('co',s,okCo);return s});
-o.log=arr(d.log).filter(isObj).map(l=>{l.d=okDate(l.d)||'2000-01-01';each('tm t ty r',l,okTxt);l.cos=Array.isArray(l.cos)?l.cos.filter(KEYOK):KEYOK(l.co)?[l.co]:[];return l});
+o.log=arr(d.log).filter(isObj).map(l=>{l.d=okDate(l.d)||'2000-01-01';each('tm t ty r who note',l,okTxt);each('due',l,okDate);l.cos=Array.isArray(l.cos)?l.cos.filter(KEYOK):KEYOK(l.co)?[l.co]:[];return l});
 o.docs=recs(d.docs,'t co who note','exp').map(x=>{each('co',x,okCo);return x});
 o.diib=recs(d.diib,'no note co cur','start ext end').map(x=>{each('co',x,okCo);each('cur',x,v=>oneOf(v,Object.keys(CURS),'USD'));each('total',x,okVal);
 x.ex=arr(x.ex).filter(isObj).map(e=>{e.id=okId(e.id);e.d=okDate(e.d);e.note=okTxt(e.note);e.amt=num(e.amt);return e});return x});
@@ -231,6 +231,8 @@ x.layers=arr(x.layers).filter(isObj).map(l=>({m:okTxt(l.m),t:okVal(l.t)}));if(!x
 const sd={};if(isObj(x.sd))for(const k of Object.keys(x.sd))if(own(SD,k)&&x.sd[k])sd[k]=okDate(x.sd[k])||x.created||today();x.sd=sd;return x});
 if(own(c,'cos'))c.cos=arr(c.cos).filter(x=>isObj(x)&&KEYOK(x.k)).map(x=>{each('ar la off ph',x,okTxt);return{...x,c:HEXC(x.c)}});
 const allCo=(arr(c.cos).length?c.cos:DEFCOS).map(x=>x.k);o.items.forEach(i=>{if(!i.cos.length)i.cos=allCo.slice()});
+const ids=new Set(o.items.map(i=>i.id));
+o.items=o.items.flatMap(i=>[...new Set(i.cos)].map((k,n)=>{if(!n)return{...i,cos:[k]};let id=i.id.slice(0,40)+'-'+k;while(ids.has(id))id+='-2';ids.add(id);return{...JSON.parse(JSON.stringify(i)),id,cos:[k]}}));
 each('addrs',c,v=>arr(v).filter(isObj).map(a=>({...a,n:okTxt(a.n),a:okTxt(a.a)})));each('senders sign',c,v=>mapOf(v));each('live',c,v=>mapOf(v,/^[A-Za-z0-9_-]{4,100}$/));
 each('rcpt',c,v=>arr(v).filter(e=>typeof e==='string'));each('cc',c,okTxt);each('wait',c,v=>num(v)||3);each('lastBk',c,v=>+v||0);
 each('customers',c,v=>recs(v,'n ph tIss tCode sCode lCode fp').map(x=>{each('co',x,okCo);each('tEnd subEnd subStart subM added',x,n=>+n||0);each('pays',x,p=>arr(p).filter(isObj).map(y=>({...y,amt:num(y.amt),cur:oneOf(y.cur,Object.keys(CURS),'USD')})));return x}));
@@ -300,7 +302,7 @@ async function askPersist(){try{if(navigator.storage&&navigator.storage.persiste
 const bkDays=()=>{const l=+cfg().lastBk||0;return l?Math.floor((Date.now()-l)/864e5):null};
 function bkNag(){if(view!=='today'||S.items.length+S.orders.length<5)return'';const d=bkDays();if(d!==null&&d<7)return'';
 return`<div class="tbar bknag"><span>💾 ${d===null?t('bkNever'):t('bkRemind').replace('{n}',d)}</span><button data-bknow>${t('bkOut')}</button></div>`}
-const logAdd=(txt,cos,ty,r)=>{const d=new Date();S.log.unshift({d:today(),tm:z(d.getHours())+':'+z(d.getMinutes()),t:txt,cos:arr(cos),ty:ty||'other',r:r||''});S.log=S.log.slice(0,600)};
+const logAdd=(txt,cos,ty,r,x)=>{const d=new Date();S.log.unshift({d:today(),tm:z(d.getHours())+':'+z(d.getMinutes()),t:txt,cos:arr(cos),ty:ty||'other',r:r||'',...(x||{})});S.log=S.log.slice(0,1500)};
 const LAM=o=>{const n=arr(o.layers).filter(l=>l.m||l.t).length;return n<=1?['lamskip']:n===2?['lam12']:['lam12','lam123']};
 const STG=o=>['sent','signed','dsent','dok','plates','mat','matok','printed',...LAM(o),'slit','shipping','shipped','dist','recv'];
 const sdone=(o,k)=>!!(o.sd||{})[k];
@@ -390,10 +392,10 @@ return`<div class="hero" style="--cc:${CUR?`var(--${CUR})`:'var(--brand)'}"><div
    ${temp!==null?`<div class="hw">${wIcon(cond,night,62)}<div><b>${temp}°</b><span>${esc(t('wx_'+cond))}</span>${dw?`<small>↑${Math.round(num(dw.hi))}° ↓${Math.round(num(dw.lo))}° · ☔ ${num(dw.p)}%</small>`:''}</div></div>`:''}
    ${big&&fc.length?`<div class="fc">${fc.map(x=>`<div>${wIcon(x.c,false,20)}<span>${esc(day(x.d,{weekday:'short'}))}</span><b>${Math.round(num(x.hi))}°</b>/${Math.round(num(x.lo))}°</div>`).join('')}</div>`:''}</div>`}
 function vPick(){return hero(true)+`<h2 style="font-size:20px">${t('pickT')}</h2><div class="picks" style="grid-template-columns:repeat(${Math.min(COK.length,3)||1},minmax(0,1fr))">${COK.map(c=>{const n=counts(c);const an=alertN(c);return`<button class="pick" data-pick="${c}" style="--cc:var(--${c})">${an?`<span class="wb">${an>99?'99+':an}</span>`:''}<b>${esc(coName(c))}</b><small>${esc(OFF[c])}</small><span class="n">${n.late?`<span class="badge" style="--bc:var(--red)">${n.late} ${t('late')}</span>`:''}<span class="badge" style="--bc:var(--on)">${n.tod} ${t('dueToday')}</span><span class="badge" style="--bc:var(--amber)">${n.ord} ${t('openOrders')}</span>${n.diib?`<span class="badge" style="--bc:var(--red)">DİİB ${n.diib}</span>`:''}</span></button>`}).join('')}</div>`+credHtml(true)}
-function task(it,late){const k=TYC[it.ty]?it.ty:'other',cs=cosOf(it),oth=cs.filter(c=>c!==CUR),key='t'+it.id;
+function task(it,late){const k=TYC[it.ty]?it.ty:'other',key='t'+it.id;
 return`<details class="task${late?' late':''}" data-id="${esc(it.id)}" data-k="${key}" style="--cc:var(--${CUR})"${isOpen(key,openDone===it.id)?' open':''}>
   <summary><button class="ck" data-a="done" aria-label="${esc(t('done'))}">${openDone===it.id?ic('check',16):''}</button><span class="tm">${it.tm?esc(it.tm):'—'}</span><span class="tt">${esc(it.t)}${it.who?`<small>${esc(it.who)}</small>`:''}</span>${it.pr?`<span class="urg">${esc(t('fUrg'))}</span>`:''}${late||view!=='today'?`<span class="dd">${esc(sday(it.due))}</span>`:''}<span class="tile sm" style="--c:${TYC[k]}">${ic(k,16)}</span><i class="chev"></i></summary>
-  <div class="tb"><div class="meta"><span>${esc(t('ty_'+k))}</span>${it.rep?`<span>↻ ${esc(repTxt(it))}</span>`:''}${oth.length?`<span>+ ${oth.map(c=>esc(coName(c))).join('، ')}</span>`:''}${it.ph?`<span dir="ltr">${esc(it.ph)}</span>`:''}</div>
+  <div class="tb"><div class="meta"><span>${esc(t('ty_'+k))}</span>${it.rep?`<span>↻ ${esc(repTxt(it))}</span>`:''}${it.ph?`<span dir="ltr">${esc(it.ph)}</span>`:''}</div>
    ${it.note?`<p class="note">${esc(it.note)}</p>`:''}
    <div class="acts">${contact(it.ph)}<button data-a="snz">${ic('snz',16)} ${t('tomorrow')}</button><button data-a="edit">${ic('edit',16)} ${t('edit')}</button></div>
    ${openDone===it.id?`<form class="res" data-id="${esc(it.id)}"><input name="r" placeholder="${esc(t('whatHappened'))}" autocomplete="off"><button class="pri">${ic('check',16)} ${t('record')}</button></form>`:''}</div></details>`}
@@ -582,7 +584,7 @@ return`<div class="top"><div><h1>${t('sup')}</h1><p class="sub">${t('supSub')}</
 function vLog(){const L=S.log.filter(l=>(fco==='all'||arr(l.cos).includes(fco))&&mq(l.t,l.r)).slice(0,200),g={};L.forEach(l=>(g[l.d]=g[l.d]||[]).push(l));
 let h=`<div class="top"><div><h1>${t('log')}</h1><p class="sub">${t('logSub')}</p></div></div>`+chips();
 if(!L.length)h+=`<div class="empty">${t('logEmpty')}</div>`;
-for(const d in g)h+=`<h2>${esc(day(d))} <span class="n">${g[d].length}</span></h2><ul class="list log">${g[d].map(l=>`<li style="--cc:${coC(arr(l.cos))}"><span class="tile" style="--c:${TYC[l.ty]||TYC.other}">${ic(TYC[l.ty]?l.ty:'other',18)}</span><div>${l.tm?`<span dir="ltr">${esc(l.tm)}</span> · `:''}<b>${esc(l.t)}</b> <span>· ${esc(arr(l.cos).map(coName).join('، '))}${l.r?' — '+esc(l.r):''}</span></div></li>`).join('')}</ul>`;return h}
+for(const d in g)h+=`<h2>${esc(day(d))} <span class="n">${g[d].length}</span></h2><ul class="list log">${g[d].map(l=>`<li style="--cc:${coC(arr(l.cos))}"><span class="tile" style="--c:${TYC[l.ty]||TYC.other}">${ic(TYC[l.ty]?l.ty:'other',18)}</span><div>${l.tm?`<span dir="ltr">${esc(l.tm)}</span> · `:''}<b>${esc(l.t)}</b> <span>· ${esc(arr(l.cos).map(coName).join('، '))}${l.r?' — '+esc(l.r):''}${l.who?`<br>${esc(t('ownWho'))}: ${esc(l.who)}`:''}${l.note?`<br>${esc(t('fNote'))}: ${esc(l.note)}`:''}${l.due&&l.due!==l.d?`<br>${esc(t('ownPlan'))}: ${esc(day(l.due))}`:''}</span></div></li>`).join('')}</ul>`;return h}
 function vSet(){const c=cfg(),addrs=arr(c.addrs).length?c.addrs:DEFADDR;
 return`<div class="top"><div><h1>${t('set')}</h1></div></div>
   <div class="cols"><section>
@@ -620,7 +622,7 @@ sup:{col:'sup',h:['supNew','supEdit'],f:[['n','supName','text',1,1],['what','sup
 let fDates=[];
 const drawDates=()=>{const b=$('#dlist');if(b)b.innerHTML=fDates.length?fDates.map(d=>`<span class="dchip"><span>${esc(day(d,{weekday:'short',day:'numeric',month:'short'}))} <button type="button" data-rm="${esc(d)}" aria-label="x" style="min-height:28px;padding:0 6px;border:0;background:none;color:inherit">✕</button></span></span>`).join(''):`<small class="sub">${t('noDates')}</small>`};
 function field([k,lk,ty,req,full],v){const l=t(lk),val=esc(v??''),r=req?' required':'';
-if(ty==='cos')return`<div class="full"><label>${l} *</label><div style="margin-top:6px">${coPick('cos',arr(v),true)}</div></div>`;
+if(ty==='cos')return`<div class="full"><label>${l} *</label><div style="margin-top:6px">${coPick('cos',arr(v),true)}</div>${COK.length>1?`<small class="sub">${t('cosSep')}</small>`:''}</div>`;
 if(ty==='co1')return`<div class="full"><label>${l}${req?' *':''}</label><div style="margin-top:6px">${coPick('co',[v],false)}</div></div>`;
 if(ty==='ty')return`<label>${l}<select name="${k}">${Object.keys(TYC).map(x=>`<option value="${x}"${x===v?' selected':''}>${esc(t('ty_'+x))}</option>`).join('')}</select></label>`;
 if(ty==='rep')return`<label>${l}<select name="${k}">${REPK.map(x=>`<option value="${x}"${x===(v||'')?' selected':''}>${esc(t('rep_'+x))}</option>`).join('')}</select></label>`;
@@ -648,7 +650,9 @@ if(form.kind==='item'){if((v.rep==='days'&&!v.rd.length)||(v.rep==='mdays'&&!v.m
 if(v.rep==='dates'){const up=v.dl.filter(x=>x>=today());v.due=up[0]||v.dl[v.dl.length-1]}if(v.rep==='mdays'){let g=0;while(!mdOk(v,v.due)&&g++<400)v.due=addD(v.due,1)}
 if(['wd','wk','days'].includes(v.rep)){let g=0;while(!okDay(v,v.due)&&g++<8)v.due=addD(v.due,1)}delete v.co}
 if(form.kind==='diib'&&!form.obj){v.co=CUR;v.ex=[]}if(!S[d.col])S[d.col]=[];
-if(form.obj)Object.assign(form.obj,v);else S[d.col].push(Object.assign({id:uid()},form.kind==='item'?{done:false}:{},v));
+if(form.kind==='item'){const ob=form.obj,keep=ob&&v.cos.includes(ob.cos[0])?ob.cos[0]:v.cos[0],mk=c=>({...JSON.parse(JSON.stringify(v)),id:uid(),done:false,cos:[c]});
+if(ob)Object.assign(ob,v,{cos:[keep]});else S.items.push(mk(keep));v.cos.filter(c=>c!==keep).forEach(c=>S.items.push(mk(c)))}
+else if(form.obj)Object.assign(form.obj,v);else S[d.col].push(Object.assign({id:uid()},v));
 closeF();save();render();toast(t('saved'))});
 $('#frm').addEventListener('click',e=>{if(e.target.closest('[data-x]')){closeF();return}
 if(e.target.closest('#mq')){saveMail(true);return}
@@ -663,7 +667,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#cfm').classL
 else if(e.key==='Enter'&&e.target&&e.target.id==='gCode'&&!e.shiftKey){e.preventDefault();gateActivate()}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k)OPEN[d.dataset.k]=d.open},true);
 function finish(id,res){const it=S.items.find(i=>i.id===id);if(!it)return;
-logAdd(it.t,cosOf(it),it.ty,res);
+logAdd(it.t,cosOf(it),it.ty,res,{who:it.who||'',note:it.note||'',due:it.due});
 const nd=it.rep?nextDue(it):null;if(nd){it.due=nd;toast(t('nextDue')+': '+day(it.due))}
 else{it.done=true;it.doneAt=today();S.items=S.items.filter(i=>!i.done||i.doneAt>=addD(today(),-30));toast(t('done')+' ✓')}
 openDone=null;save();render()}
@@ -841,7 +845,7 @@ if(DK&&DK.app&&DK.app.dock){const c={late:COK.reduce((a,k)=>a+alertN(k),0),tod:0
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),b=brand();x.fillStyle=b.c;x.beginPath();x.roundRect?x.roundRect(0,0,256,256,64):x.rect(0,0,256,256);x.fill();
 const img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">${b.p}</svg>`);return new Promise(r=>{img.onload=()=>{x.drawImage(img,0,0);r(c.toDataURL('image/png'))};img.onerror=()=>r(c.toDataURL('image/png'))})}
 function nPanel(){const on=nOn();return`<div class="panel"><h3>🔔 ${t('notifT')}</h3><p class="sub" style="margin:0 0 8px">${on?t('notifOn'):t('notifOff')}</p><label>${t('before')}<select id="lead">${[0,5,10,15,30,60].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?m+' '+t('min'):t('onTime')}</option>`).join('')}</select></label><div class="acts">${on?'':`<button class="pri" id="nOn">${t('notifBtn')}</button>`}${INS==='available'?`<button id="inst">${t('install')}</button>`:''}<button id="nTest">${t('notifTest')}</button></div><p class="sub" style="margin:8px 0 0;font-size:12px">${t('notifNote')}</p></div>`}
-const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.2.3-fed19f',DEV={phone:'905308668226'};
+const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.3.0-2f1540',DEV={phone:'905308668226'};
 const userName=()=>{const n=(lic()&&lic().n)||'';return n.trim().split(/\s+/)[0]||''};
 const WMO=c=>c===0?'clear':c<=2?'partly_cloudy':c===3?'cloudy':(c===45||c===48)?'fog':(c>=51&&c<=57)?'drizzle':(c===65||c===82)?'heavy_rain':((c>=61&&c<=67)||(c>=80&&c<=81))?'rain':((c>=71&&c<=77)||c===85||c===86)?'snow':c>=95?'thunderstorm':'cloudy';
 async function loadWx(force){const c=cfg().city||{n:'Mersin',ctry:'Türkiye',lat:36.8121,lon:34.6415},key=c.lat+','+c.lon;
@@ -976,13 +980,17 @@ let s=`📋 ${OFF[co]||coName(co)} — ${day(tt)}\n\n✅ ${t('ownDone')}:\n`+(L.
 s+=`\n\n⏳ ${t('ownOpen')}:\n`+(I.length?I.map(i=>`- ${i.t}${i.due<tt?' ⚠':''}`).join('\n'):'—');
 if(O.length)s+=`\n\n📦 ${t('orders')}:\n`+O.map(o=>{const c=oCur(o),n=oNext(o);return`- ${o.name} (${oPct(o)}%): ${c?sLabel(o,c):t('st_new')}${n?' → '+sLabel(o,n):''}`}).join('\n');
 return s+`\n\n— ${tx(brand().n)}`}
-function ownerData(co){const tt=today(),L=S.log.filter(l=>l.d===tt&&arr(l.cos).includes(co)),I=open().filter(i=>cosOf(i).includes(co)&&i.due<=tt).sort(byT),O=S.orders.filter(o=>o.buyer===co&&oState(o)!=='done');
-return{v:1,co,lg:LG,at:tt+' '+hhmm(),b:tx(brand().n),cos:cosList().map(x=>({k:x.k,n:coName(x.k),c:x.c})),
+function ownerHist(co,from){const g={};S.log.filter(l=>l.d>=from&&l.d<=today()&&arr(l.cos).includes(co)).slice(0,400).forEach(l=>(g[l.d]=g[l.d]||[]).push(l));
+return Object.keys(g).sort().reverse().map(d=>({d,n:day(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),x:g[d].map(l=>({h:l.tm||'',t:l.t||'',y:own(TYC,l.ty)?t('ty_'+l.ty):'',r:l.r||'',rl:l.r&&(l.due||!['order','pay'].includes(l.ty))?1:0,w:l.who||'',o:l.note||'',p:l.due&&l.due!==d?day(l.due):''}))}))}
+function ownerData(co,days=30){const tt=today(),L=S.log.filter(l=>l.d===tt&&arr(l.cos).includes(co)),I=open().filter(i=>cosOf(i).includes(co)&&i.due<=tt).sort(byT),O=S.orders.filter(o=>o.buyer===co&&oState(o)!=='done');
+return{v:2,co,lg:LG,at:tt+' '+hhmm(),b:tx(brand().n),cos:cosList().map(x=>({k:x.k,n:coName(x.k),c:x.c})),
 done:L.map(l=>[l.tm||'',l.t+(l.r?' ('+l.r+')':'')]),
 open:I.map(i=>[i.tm||'',i.t,i.due<tt?sday(i.due):'']),
+hist:ownerHist(co,addD(tt,-days)),
+opn:I.map(i=>({h:i.tm||'',t:i.t||'',y:own(TYC,i.ty)?t('ty_'+i.ty):'',w:i.who||'',o:i.note||'',rp:i.rep?repTxt(i):'',p:day(i.due),l:i.due<tt?1:0})),
 ord:O.map(o=>{const c=oCur(o),n=oNext(o),du=oDue(o);return{n:o.name,no:o.no||'',p:oPct(o),c:c?sLabel(o,c):t('st_new'),x:n?sLabel(o,n):'',d:du?sday(du):'',s:STG(o).map(k=>sdone(o,k)?SD[k][0]:'')}}),
-L:{done:t('ownDone'),open:t('ownOpen'),ord:t('orders'),late:t('late'),none:'—',next:'→'}}}
-async function ownerLink(co){const raw=new TextEncoder().encode(JSON.stringify(ownerData(co)));const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';z.forEach(x=>b+=String.fromCharCode(x));
+L:{hist:t('ownHist'),hs:days?t('ownHistS'):'',res:t('ownRes'),plan:t('ownPlan'),who:t('ownWho'),note:t('fNote'),rep:t('fRep'),done:t('ownDone'),open:t('ownOpen'),ord:t('orders'),late:t('late'),none:'—',next:'→'}}}
+async function ownerLink(co){const raw=new TextEncoder().encode(JSON.stringify(ownerData(co,0)));const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';z.forEach(x=>b+=String.fromCharCode(x));
 return APP_URL+'/owner.html#d='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 const hasData=()=>S.items.length+S.orders.length+S.docs.length+S.sup.length+S.log.length+arr(S.diib).length+arr(S.mails).length>0;
 function askConfirm(title,msg,yes){return new Promise(res=>{const o=$('#cfm'),y=$('#cfmY'),n=$('#cfmN');$('#cfmT').textContent=title;$('#cfmM').textContent=msg;y.textContent=yes||t('save');n.textContent=t('cancel');o.classList.add('on');
