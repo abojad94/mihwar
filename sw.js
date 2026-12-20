@@ -1,4 +1,4 @@
-const V='1.2.0-610a19';
+const V='1.2.1-bf92db';
 const OWN=self.registration.scope.endsWith('owner.html');
 const C=(OWN?'mihwar-o-':'mihwar-a-')+V,X='mihwar-x';
 const CORE=OWN?['owner.html','owner.js','icon-192.png']:['./','app.js','manifest.webmanifest','icon-192.png'];
