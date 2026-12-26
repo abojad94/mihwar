@@ -1,9 +1,9 @@
-const V='1.4.0-08001a';
+const V='1.5.0-eb51c4';
 const OWN=self.registration.scope.endsWith('owner.html');
 const C=(OWN?'mihwar-o-':'mihwar-a-')+V,X='mihwar-x';
-const CORE=OWN?['owner.html','owner.js','icon-192.png']:['./','app.js','manifest.webmanifest','icon-192.png'];
+const CORE=OWN?['owner.html','mot.js','sky.js','kur.js','owner.js','pdfv.js','icon-192.png']:['./','mot.js','sky.js','kur.js','app.js','fin.js','pdfv.js','read.js','ocr.js','manifest.webmanifest','icon-192.png'];
 const TXT=/(\/|\.html|\.js)$/;
-const EXT=/^https:\/\/(fonts\.googleapis\.com\/|fonts\.gstatic\.com\/|www\.gstatic\.com\/firebasejs\/)/;
+const EXT=/^https:\/\/(fonts\.googleapis\.com\/|fonts\.gstatic\.com\/|www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/|cdn\.jsdelivr\.net\/npm\/(tesseract\.js(-core)?@5\.1\.1|@tesseract\.js-data\/tur@1\.0\.0)\/)/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(async u=>{
 const r=await fetch(new Request(u,{cache:'reload'}));if(!r.ok)throw new Error(u);
 if(TXT.test(u)&&!(await r.clone().text()).includes(V))throw new Error('version '+u);

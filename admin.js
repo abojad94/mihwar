@@ -1,6 +1,6 @@
-MHreg('adm','1.4.0-08001a',A=>{
+MHreg('adm','1.5.0-eb51c4',A=>{
 const{$,t,tx,esc,ic,num,money,sec,isOpen,OPEN,uid,toast,coName,coPills,cosList,cfg,save,brand,leftDays,fmtD,dayStr,dayStart,render,askConfirm,copyTxt,isAdmin,ownerData,waTo,phoneIntl,
-IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode}=A;
+FILES,IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode}=A;
 const DAY=864e5;
 const custs=()=>cfg().customers||(cfg().customers=[]);
 let KEY=null,KEYP=null,csCo='',csUp=null,csDel=null,csLife=null,csMv=null,aLast=null,booted=false;
@@ -62,6 +62,7 @@ const FBV='10.12.2';let LV={st:'off',user:null,db:null,last:{},tm:null,loading:n
 const LT={liveT:['البث المباشر للمعلمين','Sahiplere canlı yayın','Live view for owners'],liveHint:['كل ما تعمله يظهر فوراً عند صاحب كل شركة: اسم المهمة، التاريخ والوقت، ماذا حدث، مع من، والملاحظات. كل واحد يرى شركته فقط، وأرقام الهواتف لا تظهر.','Yaptığınız her şey anında şirket sahibine görünür: görev adı, tarih ve saat, ne olduğu, kiminle ve notlar. Herkes yalnızca kendi şirketini görür; telefon numaraları görünmez.','Everything you do appears instantly for each owner: task name, date and time, what happened, with whom, and notes. Each sees only their company; phone numbers are not shown.'],
 liveOn:['متصل ويبث الآن','Bağlı, yayında','Connected and live'],liveErr:['متصل، لكن آخر تقرير لم يُرسل','Bağlı, ama son rapor gönderilemedi','Connected, but the last report was not sent'],liveSent:['آخر إرسال','Son gönderim','Last sent'],liveOff:['غير متصل','Bağlı değil','Not connected'],liveGo:['تسجيل الدخول بـ Google','Google ile giriş','Sign in with Google'],liveOut:['قطع الاتصال','Bağlantıyı kes','Disconnect'],
 liveSend:['أرسل التطبيق','Uygulamayı gönder','Send app'],liveCopy:['نسخ الرابط','Bağlantıyı kopyala','Copy link'],liveCopied:['تم النسخ','Kopyalandı','Copied'],liveWrong:['هذا الحساب غير مسموح','Bu hesaba izin yok','This account is not allowed'],
+livePdf:['ملفات PDF قيد الإرسال:','Gönderilen PDF dosyaları:','PDF files on their way:'],livePdfE:['تعذّر إرسال ملفات PDF، وسيحاول البرنامج مجدداً:','PDF dosyaları gönderilemedi, program tekrar deneyecek:','PDF files could not be sent, the app will try again:'],
 liveMsg:['تطبيق متابعة شركتكم المباشر، افتحه وأضفه إلى الشاشة الرئيسية:','Şirketinizin canlı takip uygulaması, açıp ana ekrana ekleyin:','Your company live follow-up app — open it and add it to your home screen:']};
 const lt=k=>{const v=LT[k];return v?v[{ar:0,tr:1,en:2}[A.LG]||0]:k};
 const rnd=()=>hexU(crypto.getRandomValues(new Uint8Array(16)));
@@ -76,12 +77,31 @@ firebase.auth().onAuthStateChanged(u=>{LV.user=u;LV.st=u?'on':'off';LV.last={};i
 LV.loading.catch(()=>{LV.loading=null});return LV.loading}
 async function liveLogin(){try{await liveInit();const pr=new firebase.auth.GoogleAuthProvider();try{await firebase.auth().signInWithPopup(pr)}catch(e){if(e&&/popup/.test(e.code||''))await firebase.auth().signInWithRedirect(pr);else throw e}}catch(e){toast(lt('liveWrong'))}}
 async function liveLogout(){try{await liveInit();await firebase.auth().signOut()}catch(e){}render()}
+const PIECE=900000,pieces=n=>Math.max(1,Math.ceil(n/PIECE));
+let UPL=null,FRUN=false,FLEFT=0,FERR=false;
+const uplLoad=async()=>{if(!UPL){let u=null;try{u=await IDB.get('upl')}catch(e){}if(!UPL)UPL=u&&typeof u==='object'?u:{}}return UPL};
+const soon=(p,ms)=>new Promise((res,rej)=>{const h=setTimeout(()=>rej(new Error('slow')),ms);p.then(v=>{clearTimeout(h);res(v)},e=>{clearTimeout(h);rej(e)})});
+const pieceDoc=(k,id,n)=>LV.db.collection('live').doc(k+'-'+id+'-'+n);
+const fileDrop=async(u,id)=>{for(let n=0;n<u.n;n++)await soon(pieceDoc(u.k,id,n).delete(),60000)};
+const fileReady=key=>f=>{const u=UPL&&UPL[f.id];return u&&u.k===key?u.n:0};
+const showSt=()=>{const el=$('#liveSt');if(el)el.innerHTML=liveSt()};
+async function fileSync(){if(FRUN||!isAdmin()||!LV.user||!LV.db)return;FRUN=true;let ch=false;
+try{await uplLoad();const keys=liveKeys(),want={};A.filed().forEach(i=>{if(keys[i.co])want[i.file.id]=keys[i.co]});
+const todo=Object.keys(want).filter(id=>!UPL[id]||UPL[id].k!==want[id]);FLEFT=todo.length;FERR=false;if(FLEFT)showSt();
+for(const id of todo){const r=await FILES.get(id);FLEFT--;if(!r||!r.b)continue;const n=pieces(r.b.length),old=UPL[id];
+for(let p=0;p<n;p++)await soon(pieceDoc(want[id],id,p).set({i:p,n,b:firebase.firestore.Blob.fromUint8Array(r.b.slice(p*PIECE,(p+1)*PIECE))}),180000);
+UPL[id]={k:want[id],n};ch=true;await IDB.set('upl',UPL);if(old)await fileDrop(old,id)}
+for(const id of Object.keys(UPL))if(!A.filed().some(i=>i.file.id===id)){await fileDrop(UPL[id],id);delete UPL[id];await IDB.set('upl',UPL)}}
+catch(e){console.warn('files',e);FERR=true;FLEFT=A.filed().filter(i=>!UPL[i.file.id]).length}
+finally{FRUN=false}
+showSt();if(ch)livePush(true)}
 const pack=d=>({...d,done:d.done.map(r=>({r})),open:d.open.map(r=>({r}))});
-const liveSt=()=>{const on=LV.st==='on',bad=!on||LV.err;return`<span class="badge" style="--bc:${bad?'var(--red)':'var(--on)'}">${!on?lt('liveOff'):LV.err?'⚠ '+lt('liveErr'):'● '+lt('liveOn')}</span>${on&&LV.sent?` <small>${lt('liveSent')} <bdi dir="ltr">${new Date(LV.sent).toTimeString().slice(0,5)}</bdi></small>`:''}${on&&LV.user?` <small dir="ltr">${esc(LV.user.email||'')}</small>`:''}`};
-function livePush(now){if(!isAdmin()||!LV.user||!LV.db)return;clearTimeout(LV.tm);LV.tm=setTimeout(async()=>{const keys=liveKeys();let bad=false;
-for(const x of cosList()){try{const d=ownerData(x.k);const j=JSON.stringify({...d,at:''});if(LV.last[x.k]===j)continue;
+const liveSt=()=>{const on=LV.st==='on',bad=!on||LV.err;return`<span class="badge" style="--bc:${bad?'var(--red)':'var(--on)'}">${!on?lt('liveOff'):LV.err?'⚠ '+lt('liveErr'):'● '+lt('liveOn')}</span>${on&&LV.sent?` <small>${lt('liveSent')} <bdi dir="ltr">${new Date(LV.sent).toTimeString().slice(0,5)}</bdi></small>`:''}${on&&FLEFT>0?` <small>📄 ${FERR?lt('livePdfE'):lt('livePdf')} ${FLEFT}</small>`:''}${on&&LV.user?` <small dir="ltr">${esc(LV.user.email||'')}</small>`:''}`};
+function livePush(now){if(!isAdmin()||!LV.user||!LV.db)return;clearTimeout(LV.tm);LV.tm=setTimeout(async()=>{await uplLoad();const keys=liveKeys();let bad=false;
+const size=s=>new Blob([s]).size;
+for(const x of cosList()){try{let n=400,d,j;do{d=ownerData(x.k,30,fileReady(keys[x.k]),n);j=JSON.stringify({...d,at:''});n=Math.floor(n/2)}while(n>=10&&size(j)>9e5);if(LV.last[x.k]===j)continue;
 await LV.db.collection('live').doc(keys[x.k]).set(JSON.parse(JSON.stringify(pack(d))));LV.last[x.k]=j;LV.sent=Date.now()}catch(e){console.warn('live',e);bad=true;if(e&&e.code==='permission-denied'){toast(lt('liveWrong'));break}}}
-LV.err=bad;const el=$('#liveSt');if(el)el.innerHTML=liveSt()},now?50:1500)}
+LV.err=bad;showSt();fileSync()},now?50:1500)}
 async function liveRotate(k){if(!(await askConfirm(t('lRot'),t('lRotAsk'),t('lRot'))))return;const c=cfg();c.live=c.live||{};const old=c.live[k];c.live[k]=k+'-'+rnd();save();
 if(old&&LV.db&&LV.user){try{await LV.db.collection('live').doc(old).delete()}catch(e){}}LV.last={};livePush(true);render();toast(t('lRotDone'))}
 function livePanel(){const on=LV.st==='on';
