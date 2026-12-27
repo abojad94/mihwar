@@ -1,4 +1,4 @@
-MHreg('rd','1.5.0-eb51c4',A=>{
+MHreg('rd','1.6.0-933879',A=>{
 const{cKey,need,okDate,r2,kg3,invSide,invRet,newF,cosList}=A;
 const nrm=s=>String(s||'').normalize('NFC').replace(/[\u00a0\u2000-\u200f\u202f\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim();
 const Z=n=>String(n).padStart(2,'0');
@@ -73,7 +73,7 @@ async function read(bytes,photo,slow){const lb=await(await need('pdf')).lib(),do
 try{let L=await lines(doc);if(photo)try{im=await createImageBitmap(photo,{imageOrientation:'from-image'})}catch(e){}
 const Q=await qr(doc,im);if(L.reduce((s,l)=>s+l.s.length,0)>=60)return parse(L,Q);
 if(slow)slow();const O=await need('oc');L=[];for(let n=1;n<=(im?1:Math.min(3,doc.numPages));n++)L.push(...rows(fixed(await O.words(im||await draw(doc,n,2480))),n,1e9));
-const R=parse(L,Q);R.pho=true;for(const p of[R.seller,R.buyer])p.v=taxNo(p.v);return R}
+const R=parse(L,Q);R.pho=true;for(const p of[R.seller,R.buyer].concat(R.dek?[R.dek.g,R.dek.a]:[]))p.v=taxNo(p.v);return R}
 finally{if(im)im.close();try{doc.destroy()}catch(e){}}}
 const DG={O:'0',o:'0',Q:'0',D:'0',I:'1',l:'1','|':'1',i:'1',İ:'1',Z:'2',S:'5',s:'5',B:'8',G:'6'},dg=s=>s.replace(/[OoQDIl|iİZSsBG]/g,c=>DG[c]);
 function fixed(T){for(const i of T){let s=i.str;const e=s.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu,'');if(e.length===16&&/^20\d{11}$/.test(dg(e.slice(3))))s=e.slice(0,3).toUpperCase().replace(/İ/g,'I')+dg(e.slice(3));
@@ -81,8 +81,43 @@ else if(/\d/.test(s)&&/^[%₺$€(]*[\dOoIl|SB][\dOoIl|SB.,]*[)%]*$/.test(s)&&(s
 const okVkn=v=>{if(!/^\d{10}$/.test(v))return false;let s=0;for(let i=0;i<9;i++){const a=(+v[i]+9-i)%10,b=a*2**(9-i)%9;s+=a&&!b?9:b}return(10-s%10)%10===+v[9]};
 const okTc=v=>{if(!/^[1-9]\d{10}$/.test(v))return false;const d=[...v].map(Number),o=d[0]+d[2]+d[4]+d[6]+d[8],e=d[1]+d[3]+d[5]+d[7];return((o*7-e)%10+10)%10===d[9]&&(o+e+d[9])%10===d[10]};
 function taxNo(v){if(!v)return'';const K=[...new Set(cosList().map(vk).concat(A.S.inv.map(i=>i.pv)).filter(Boolean))];if(K.includes(v)||okVkn(v)||okTc(v))return v;const N=K.filter(k=>k.length===v.length&&[...k].filter((c,i)=>c!==v[i]).length<3);return N.length===1?N[0]:''}
-function parse(L,Q){const txt=L.map(l=>l.f).join('\n'),R={no:'',d:'',...parties(L),amt:0,tax:0,rate:20,cur:'TRY',kur:0,kg:0,item:'',desc:'',ihr:false,tip:'',ok:false,scan:!L.length&&!Q,text:txt};
+const BANK={'0010':'Ziraat Bankası','0012':'Halkbank','0015':'VakıfBank','0032':'TEB','0046':'Akbank','0059':'Şekerbank','0062':'Garanti BBVA','0064':'İş Bankası','0067':'Yapı Kredi','0099':'ING','0103':'Fibabanka','0111':'QNB','0123':'HSBC','0124':'Alternatif Bank','0125':'Burgan Bank','0134':'DenizBank','0135':'Anadolubank','0146':'Odeabank','0203':'Albaraka Türk','0205':'Kuveyt Türk','0206':'Türkiye Finans','0209':'Ziraat Katılım','0210':'Vakıf Katılım','0211':'Emlak Katılım'};
+const okIb=s=>{s=String(s).toUpperCase().replace(/İ/g,'I').replace(/\s/g,'');if(!/^TR\d{24}$/.test(s))return'';let r=0;for(const c of s.slice(4)+'2927'+s.slice(2,4))r=(r*10+ +c)%97;return r===1?s:''},bankOf=ib=>BANK[String(ib).slice(5,9)]||'';
+const GON=/\b(gonderen|gonderici|borclu|odeyen|odemeyi yapan|amir)\b/,ALA=/\b(alici|alan|alacakli|lehdar|lehtar)\b/,IBR=/\btr ?\d{2}(?: ?\d{4}){5} ?\d{2}\b/g;
+const LAB=/^(?:(?:gonderen|gonderici|borclu|odeyen|odemeyi yapan|amir|alici|alan|alacakli|lehdar|lehtar|musteri|hesap|sahibi(?:nin)?|kisi|firma|taraf|adi?|soyadi?|unvani?|isim|ismi|bilgi(?:si|leri)?|ve)\b|[\s\/:.\-()])+/;
+const NOTN=/iban|banka|sube|hesap ?(no|numara)|\bno\b|numara|tutar|miktar|tarih|aciklama|bakiye|adres|telefon|kodu|doviz|para birimi|vkn|tckn|vergi|kimlik|masraf|ucret|valor|saat|islem|referans|sorgu/;
 const NO=v=>{const m=/^[A-Za-z0-9][A-Za-z0-9\-\/]{2,24}/.exec(v);return m&&/\d/.test(m[0])&&!/^\d{1,2}[-./]\d{1,2}[-./]\d{4}/.test(v)?m[0]:''};
+function every(L,re,ok,no){const R=[];L.forEach((l,n)=>l.g.forEach((q,k)=>{const m=re.exec(q.f);if(!m||(no&&no.test(q.f.slice(0,m.index+m[0].length+1))))return;const u=L[n+1]&&L[n+1].p===l.p&&L[n+1].g.find(e=>e.x<q.x2&&e.x2>q.x);
+for(const c of[q.s.slice(m.index+m[0].length),(l.g[k+1]||{}).s,u&&u.s]){const v=nrm(c).replace(/^[\s:;.]+/,''),r=v&&ok(v);if(r){R.push(r);break}}}));return R}
+function dekont(L,txt){const D={g:{n:'',ib:'',v:''},a:{n:'',ib:'',v:''},amt:0,cur:'TRY',d:'',tm:'',no:'',desc:'',gel:/\bgelen\b|alacak dekont|hesabiniza (gelen|yatan|yatirilan)/.test(txt),git:/\bgiden\b|\bgonderilen\b|borc dekont|hesabinizdan/.test(txt),sure:false},U=[];
+const side=f=>{const g=GON.test(f),a=ALA.test(f);return g!==a?g?'g':'a':''},good=v=>{v=nrm(v).replace(/^[\s:;.,\-]+/,'');const f=cKey(v),m=/\b(iban|tr ?\d{2} ?\d{4}|vkn|tckn|vergi|hesap no|musteri no|sube)\b/.exec(f);if(m)v=v.slice(0,m.index);v=v.replace(/[\s,;:\-(\/]+$/,'');return(v.match(/\p{L}/gu)||[]).length>=3?v.slice(0,200):''};
+let C=[];const under=(q,l)=>{const H=C.filter(h=>h.p===l.p&&h.x<=q.x+12&&l.y-h.y<130);return H.length?H.reduce((a,b)=>b.x>a.x?b:a):null};
+L.forEach(l=>{let last='';l.g.forEach((q,k)=>{const c=q.f.indexOf(':'),bare=c<0&&LAB.exec(q.f),head=(c>=0?q.f.slice(0,c):bare?bare[0]:q.f).trim(),own=head.length<60?side(head):'',h=under(q,l);
+const rest=c>=0?q.s.slice(c+1):bare?q.s.slice(bare[0].length):'',nx=l.g[k+1],val=nrm(rest)||(nx&&!side(nx.f.split(':')[0])&&(nx.f.indexOf(':')<1)?nx.s:'');
+const lab=c>=0||!!bare,left=head.replace(LAB,'').trim(),s=own||(h&&h.s)||'';if(own)last=own;
+if(h&&!own&&lab&&/tutar|miktar|aciklama|islem|tarih|masraf|toplam/.test(head)&&Math.abs(h.x-q.x)<12){C=C.filter(e=>e!==h);return}
+const ibs=[...q.f.matchAll(IBR)].map(m=>okIb(m[0])).filter(Boolean);
+if(ibs.length){const w=own||last||s;if(w&&!D[w].ib)D[w].ib=ibs[0];else U.push(ibs[0]);if(!own&&!lab)return}
+const tx=/\b(vkn|tckn|vergi|kimlik)\b\D{0,30}(\d{10,11})\b/.exec(q.f+' '+(c===q.f.length-1&&nx?nx.f:''));if(tx&&(own||last||s)){const w=own||last||s;if(!D[w].v)D[w].v=tx[2]}
+if(own&&lab&&!left){const v=good(val);if(v){if(!D[own].n)D[own].n=v}else if(!nrm(val))C=C.filter(e=>Math.abs(e.x-q.x)>12).concat({s:own,x:q.x,y:l.y,p:l.p});return}
+if(own||!s||D[s].n)return;
+if(lab&&!left&&!NOTN.test(head)){const v=good(val);if(v)D[s].n=v}
+else if(!lab&&!NOTN.test(q.f)&&!/^[\d.,\s]+/.test(q.f)&&h&&Math.abs(h.x-q.x)<30){const v=good(q.s);if(v)D[s].n=v}
+})});
+const me=after(L,/^sayin\b/,good)||after(L,/^(musteri|hesap sahibi)( (adi?|ismi|unvani?))?( ?\/ ?unvani?)?\b(?! ?n)/,v=>/^[\d\s]+$/.test(v)?'':good(v));
+for(const[p,o]of[['a','g'],['g','a']])if((D[o].n||D[o].ib)&&!D[p].n&&!D[p].ib){D[p].n=me;if(U.length)D[p].ib=U.find(v=>v!==D[o].ib)||''}
+const MO=v=>{const m=/^[-+(\s]*(?:(tl|try|usd|eur|gbp|₺|\$|€|£)\s*)?[-+]?\s*(\d[\d.,]*)\s*(tl|try|usd|eur|gbp|₺|\$|€|£)?/i.exec(v);return m&&nm(m[2])>0&&(/[.,]\d{2}$/.test(m[2])||m[1]||m[3])?{v:nm(m[2]),c:(m[1]||m[3]||'').toUpperCase()}:null},FEE=/masraf|komisyon|bsmv|ucret|vergi|kdv|bakiye|limit|kesinti|toplam/;
+for(const re of[/\b(islem|havale|eft|fast|transfer|gonderilen|giden|gelen|odeme|odenen|yatan|cekilen)\b[a-z\/ ]{0,24}?\b(tutari?|miktari?|bedeli|meblagi?)\b/,/^(tutari?|miktari?|meblagi?)\b/,/\b(tutari?|miktari?)\b/]){const M=every(L,re,MO,FEE);if(!M.length)continue;const V=[...new Set(M.map(m=>m.v))];D.amt=M[0].v;D.sure=V.length===1;
+const c=(M.find(m=>m.c)||{c:''}).c||cKey(after(L,/\b(para birimi|doviz (cinsi|kodu|turu))\b/,v=>/^[\p{L}₺$€]/u.test(v)?v:'')).toUpperCase();D.cur=/USD|\$|DOLAR/.test(c)?'USD':/EUR|€|AVRO/.test(c)?'EUR':/GBP|£/.test(c)?'':'TRY';if(!D.cur)D.sure=false;break}
+D.d=after(L,/\b(islem|gerceklesme|transfer|gonderim|odeme)( tarihi?)(( ?[\/-] ?| ve )saati?)?\b/,dateOf)||after(L,/\bvalor( tarihi)?\b/,dateOf)||after(L,/\b(dekont|duzenle\w*|kayit) tarihi?\b/,dateOf)||after(L,/\btarihi?\b/,dateOf);
+const tm=/\b([01]\d|2[0-3])[:.]([0-5]\d)(?:[:.][0-5]\d)?\b(?!\d)/.exec((txt.match(/^.*\bsaati?\b.*$/m)||txt.match(/^.*\d{1,2}[-./]\d{1,2}[-./]\d{4} \d{2}:\d{2}.*$/m)||[''])[0].replace(/\d{1,2}[-./]\d{1,2}[-./]\d{4}/g,' '));if(tm)D.tm=tm[1]+':'+tm[2];
+D.no=after(L,/\b(dekont|fis|makbuz) ?(no|numarasi|seri ?no)\b/,NO)||after(L,/\breferans( ?(no|numarasi|kodu))?\b/,NO)||after(L,/\b(sorgu|islem|sira|hareket) ?(no|numarasi|kodu|id)\b/,NO);
+D.desc=after(L,/\baciklama(si|lar)?\b/,v=>/\p{L}{2}|\d{3}/u.test(v)?v.slice(0,160):'');return D}
+const FORM=new Set('san sanayi sanayii tic ticaret ltd limited sti sirketi sirket as a s anonim ve'.split(' ')),core=s=>cKey(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!FORM.has(w)).join('');
+function own(p,cur){const L=cosList().slice().sort((a,b)=>(b.k===cur)-(a.k===cur)),n=flat(p.n),m=core(p.n);
+for(const is of[c=>p.ib&&(c.ib||[]).includes(p.ib),c=>vk(c)&&p.v===vk(c),c=>!(vk(c)&&p.v)&&([c.off,c.la].map(flat).some(k=>k.length>4&&(n.includes(k)||(n.length>11&&k.startsWith(n))))||[c.off,c.la].map(core).some(k=>k.length>4&&(m.startsWith(k)||(m.length>9&&k.startsWith(m)))))]){const c=L.find(is);if(c)return c.k}return''}
+function parse(L,Q){const txt=L.map(l=>l.f).join('\n'),R={no:'',d:'',...parties(L),amt:0,tax:0,rate:20,cur:'TRY',kur:0,kg:0,item:'',desc:'',ihr:false,tip:'',ok:false,scan:!L.length&&!Q,text:txt};
+if(!Q&&!/\bettn\b|\bfatura tipi\b|\bsenaryo\b|hesaplanan (kdv|katma)/.test(txt)){R.dek=dekont(L,txt);R.isDek=/\bdekont/.test(txt)||(/\b(eft|havale|fast|swift|virman|para transferi)\b/.test(txt)&&!!(R.dek.g.ib||R.dek.a.ib))}
 const FNO=/\bfatura (no|numarasi|nosu|seri ?\/? ?no)\b\.?/,EF=/^[A-Z0-9]{3}20\d{11}$/i;R.ref=after(L,/\biade\b.{0,24}\bfatura (no|numarasi|nosu)\b\.?/,NO);
 R.no=after(L,FNO,v=>EF.test(NO(v))?NO(v):'',/\biade\b/)||after(L,FNO,NO,/\biade\b/)||((txt.toUpperCase().match(/\b[A-Z0-9]{3}20\d{11}\b/g)||[]).filter((v,i,a)=>a.indexOf(v)===i).length===1?txt.toUpperCase().match(/\b[A-Z0-9]{3}20\d{11}\b/)[0]:'');
 R.d=after(L,/\bfatura tarihi\b/,dateOf,/\biade\b/)||after(L,/\bduzenlen?me tarihi\b/,dateOf)||after(L,/^tarih\b/,dateOf);
@@ -118,5 +153,5 @@ function kind(R,co,s){if(R.iade)return{ty:s<0?'sis':'ais',sure:true};const k=cKe
 if(P.length)return{ty:P[0].ty,sure:P.every(i=>i.ty===P[0].ty)};
 if(s<0)return{ty:H.length?H[0].ty:'ms',sure:H.length>2&&H.every(i=>i.ty===H[0].ty)};
 const e=EXP.test(R.gf)||EXP.test(k),r=RAW.test(R.gf);return e&&!r&&!R.ihr?{ty:'masraf',sure:true}:{ty:r||R.ihr?'hym':'tma',sure:false}}
-return{read,parse,place,kind,nm};
+return{read,parse,place,kind,nm,own,bankOf,okIb};
 });

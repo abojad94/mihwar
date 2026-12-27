@@ -1,5 +1,5 @@
 (()=>{
-const V='1.5.0-eb51c4',KEY='mh-kur',UP=1.0009,FR='https://api.frankfurter.dev/v2/rates?',OLD='2005-01-10',CU=['USD','EUR'];
+const V='1.6.0-933879',KEY='mh-kur',UP=1.0009,FR='https://api.frankfurter.dev/v2/rates?',OLD='2005-01-10',CU=['USD','EUR'];
 const isD=d=>/^\d{4}-\d\d-\d\d$/.test(d||''),ok=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>a&&v<b,r4=v=>Math.round(v*1e4)/1e4;
 const z=n=>String(n).padStart(2,'0'),iso=t=>t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate()),now=()=>iso(new Date()),add=(d,n)=>{const p=d.split('-');return iso(new Date(+p[0],p[1]-1,+p[2]+n,12))};
 let C={T:{USD:{},EUR:{}},f:'',l:null,g:null,s:null,at:0},BUSY=null;
