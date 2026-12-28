@@ -1,4 +1,4 @@
-MHreg('adm','1.6.0-933879',A=>{
+MHreg('adm','1.6.1-2576dc',A=>{
 const{$,t,tx,esc,ic,num,money,sec,isOpen,OPEN,uid,toast,coName,coPills,cosList,cfg,save,brand,leftDays,fmtD,dayStr,dayStart,render,askConfirm,copyTxt,isAdmin,ownerData,waTo,phoneIntl,
 FILES,IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode,SEEN,seenT,mot}=A;
 const DAY=864e5;

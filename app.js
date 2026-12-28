@@ -1017,7 +1017,7 @@ if(DK&&DK.app&&DK.app.dock){const c={late:COK.reduce((a,k)=>a+alertN(k),0),tod:0
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),b=brand();x.fillStyle=b.c;x.beginPath();x.roundRect?x.roundRect(0,0,256,256,64):x.rect(0,0,256,256);x.fill();
 const img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">${b.p}</svg>`);return new Promise(r=>{img.onload=()=>{x.drawImage(img,0,0);r(c.toDataURL('image/png'))};img.onerror=()=>r(c.toDataURL('image/png'))})}
 function nPanel(){const on=nOn();return`<div class="panel"><h3>🔔 ${t('notifT')}</h3><p class="sub" style="margin:0 0 8px">${on?t('notifOn'):t('notifOff')}</p><label>${t('before')}<select id="lead">${[0,5,10,15,30,60].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?m+' '+t('min'):t('onTime')}</option>`).join('')}</select></label><div class="acts">${on?'':`<button class="pri" id="nOn">${t('notifBtn')}</button>`}${INS==='available'?`<button id="inst">${t('install')}</button>`:''}<button id="nTest">${t('notifTest')}</button></div><p class="sub" style="margin:8px 0 0;font-size:12px">${t('notifNote')}</p></div>`}
-const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.6.0-933879',DEV={phone:'905308668226'};
+const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.6.1-2576dc',DEV={phone:'905308668226'};
 const userName=()=>{const n=(lic()&&lic().n)||'';return n.trim().split(/\s+/)[0]||''};
 const cityOf=()=>cfg().city||{n:'Mersin',ctry:'Türkiye',lat:36.8121,lon:34.6415};
 async function loadWx(force){const c=cityOf(),key=c.lat+','+c.lon;
