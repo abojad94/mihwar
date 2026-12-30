@@ -1,4 +1,4 @@
-MHreg('fin','1.7.0-4e2597',A=>{
+MHreg('fin','1.7.1-eb000f',A=>{
 const{usT,liT,usSum,usdOn,loadKur,$,t,tx,esc,ic,money,fmt,sec,isOpen,OPEN,uid,toast,save,render,goTo,chips,mq,CURS,segBtns,openDlg,closeF,FILES,need,today,hhmm,day,sday,fday,ymName,logAdd,hexU,
 UNITS,INVT,tyL,invSign,tySide,invSide,invRet,amtT,perName,rcTot,rcvL,rcvV,rcvSub,invL,invV,invSub,kdvBal,kdvMoves,accSt,accTxt,accKey,newF,sgnd,balT,r2,kdvMon,monBar,finMonths,inMon,setMon,monN,monY,mot,ihrSt,ihrIn,ihrBy,ihrMot,ihrL,ihrV,ihrSub,ihrPc,kg3,kgT,okDate,supCard,cKey,rnoT,rdBtn,addD,coName,cosList,cfg,trade,trSum,invCo,goodsT,irsT,diff,paySide,payO,payA,payS,payT,payM,paySub,payL,payV,paySum,payTot,payDue,payDueL,payDueT,amt,DOCK,docK,docM,docSt,docsOf,docWarn,docL,docV,fileNm}=A;
 const S=()=>A.S,CO=()=>A.CUR,cc=()=>`var(--${CO()})`;

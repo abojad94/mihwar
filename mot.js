@@ -1,5 +1,5 @@
 (()=>{
-const V='1.7.0-4e2597';
+const V='1.7.1-eb000f';
 const G='#16a34a',O='#ea580c',B='#2563eb',R='#e5383b',Y='#f5b301',N='#64748b';
 const lines=(x,y)=>`<path d="M${x} ${y}h14M${x} ${y+5}h9" stroke="#94a3b8" stroke-width="2.4"/>`;
 const sheet=(in1,extra)=>`<g class="${in1}"><rect x="19" y="8" width="26" height="33" rx="3" fill="#fff" stroke="${N}" stroke-width="2"/>${extra||lines(25,16)}</g>`;
@@ -141,7 +141,7 @@ const BT=['.kpi','.day','.fx-r','.fx-k','.fx-rd','.fx-f','.of-a','.fx-kd button'
 const glow=`${each(BT.concat(LN,'button.fx-mv','.fx-c'),s=>s)}{transition:box-shadow .2s,border-color .2s,background-color .2s,transform .2s cubic-bezier(.2,.9,.3,1.4)}
 @media(hover:hover){${each(BT,s=>s+':hover')}{${GW};${GL}}.fx-r:hover,.fx-k:hover,.fx-rd:hover,.of-a:hover{transform:translateY(-3px)}${each(LN,s=>s+':has(>summary:hover)')},.fx-c:has(>.fx-ch:hover){${GW};${GL}}button.fx-mv:hover{${GW};background:color-mix(in srgb,var(--gw) 15%,transparent);border-radius:10px;box-shadow:0 0 18px color-mix(in srgb,var(--gw) 34%,transparent)}}
 ${each(BT,s=>s+':active')},${each(LN,s=>s+':has(>summary:active)')},.fx-c:has(>.fx-ch:active),.m-gl{${GW};${GL}!important}button.fx-mv:active,button.fx-mv.m-gl{${GW};background:color-mix(in srgb,var(--gw) 20%,transparent);border-radius:10px}
-.fo[data-d="s:res"]+.mon{margin-top:12px}.nav:hover,.nav.m-gl{box-shadow:inset 0 0 0 1px var(--nc,transparent),0 0 18px color-mix(in srgb,var(--nc,transparent) 40%,transparent)}.fx-r:is(:hover,:active,.m-gl){--gw:var(--amber)!important}.sx.red:is(:hover,:active,.m-gl){--gw:var(--red)!important}.fx-rd:is(:hover,:active,.m-gl){--gw:var(--green)!important}
+.fo[data-d="s:res"]+.mon{margin-top:12px}.rsh{display:flex;align-items:center;gap:10px}.rsh>span{min-width:0;overflow-wrap:anywhere}.rsh small{display:block;font-size:13px;font-weight:600;line-height:1.4}.rsd{color:var(--amber)!important}.sx.amb{border-color:color-mix(in srgb,var(--amber) 50%,var(--line));background:color-mix(in srgb,var(--amber) 13%,var(--card))}.sx.amb>summary .n{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}.sx.amb:is(:hover,:active,.m-gl){--gw:var(--amber)!important}.nav:hover,.nav.m-gl{box-shadow:inset 0 0 0 1px var(--nc,transparent),0 0 18px color-mix(in srgb,var(--nc,transparent) 40%,transparent)}.fx-r:is(:hover,:active,.m-gl){--gw:var(--amber)!important}.sx.red:is(:hover,:active,.m-gl){--gw:var(--red)!important}.fx-rd:is(:hover,:active,.m-gl){--gw:var(--green)!important}
 @media(prefers-reduced-motion:reduce){${each(BT.concat(LN,'button.fx-mv','.fx-c'),s=>s)}{transition:none;transform:none!important}}`;
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.target.closest)return;const s=e.target.closest('summary,.fx-ch'),b=e.target.closest(each(BT.concat('button.fx-mv','.nav'),q=>q)),g=b&&(!s||s.contains(b))?b:s&&s.parentElement;if(g){g.classList.add('m-gl');setTimeout(()=>g.classList.remove('m-gl'),650)}},{passive:true,capture:true});
 const st=document.createElement('style');st.textContent=css+glow;document.head.appendChild(st);

@@ -1,4 +1,4 @@
-MHreg('of','1.7.0-4e2597',A=>{
+MHreg('of','1.7.1-eb000f',A=>{
 const{$,t,tx,esc,ic,mot,sec,isOpen,OPEN,uid,toast,save,render,openDlg,closeF,FILES,need,today,hhmm,day,sday,fday,fmt,money,logAdd,hexU,segBtns,coName,cosList,cfg,cKey,okDate,addD,diff,newF,opV,RSV,RKD,REV_D,rsSites,rsName,rkAt,rkDue,rkT,resOpen,resSt,resLine,OFF,askConfirm}=A;
 const S=()=>A.S,CO=()=>A.CUR,NOF={id:'',n:'',s:0},MAXF=10*1024*1024,F=()=>$('#frm').elements;
 const X={

@@ -1,4 +1,4 @@
-MHreg('pdf','1.7.0-4e2597',()=>{
+MHreg('pdf','1.7.1-eb000f',()=>{
 const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',H={'pdf.worker.min.js':'sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw==','pdf.min.js':'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=='};
 const lib=f=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=B+f;s.integrity=H[f];s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>{s.remove();rej(new Error('net'))};document.head.appendChild(s)});
 let P=null;
