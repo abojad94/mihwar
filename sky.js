@@ -1,5 +1,5 @@
 (()=>{
-const V='1.6.1-2576dc';
+const V='1.7.0-4e2597';
 const FIX=[
 ['01-01','ny',2,'','رأس السنة الميلادية','Yılbaşı','New Year’s Day'],
 ['12-31','ny',0,'','ليلة رأس السنة','Yılbaşı gecesi','New Year’s Eve'],

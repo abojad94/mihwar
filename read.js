@@ -1,4 +1,4 @@
-MHreg('rd','1.6.1-2576dc',A=>{
+MHreg('rd','1.7.0-4e2597',A=>{
 const{cKey,need,okDate,r2,kg3,invSide,invRet,newF,cosList}=A;
 const nrm=s=>String(s||'').normalize('NFC').replace(/[\u00a0\u2000-\u200f\u202f\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim();
 const Z=n=>String(n).padStart(2,'0');

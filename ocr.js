@@ -1,4 +1,4 @@
-MHreg('oc','1.6.1-2576dc',()=>{
+MHreg('oc','1.7.0-4e2597',()=>{
 const B='https://cdn.jsdelivr.net/npm/',F={
 lib:['tesseract.js@5.1.1/dist/tesseract.min.js','mpQLT7yiRJ06RkhNTYhVnvvr3c71il3h+wEI16ICc+fnFHxrBRoJrMmDJ8iBY04+U/FgTj7xah5Vbltq5pg+aQ=='],
 wk:['tesseract.js@5.1.1/dist/worker.min.js','PU0HrYf1cdKM6X1Zt/8ndaJoHspVvjf4SagKGGOwWCLDO6+qsdmDNnjPswYrnKRE6lnwtsT5d6AGKaKgPLcJsg=='],

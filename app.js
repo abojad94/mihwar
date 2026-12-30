@@ -98,6 +98,9 @@ fCur:['العملة','Para birimi','Currency'],
 upcoming14:['القادم (أسبوعان)','Yaklaşan (2 hafta)','Upcoming (2 weeks)'],openDetails:['التفاصيل','Detaylar','Details'],
 mailFrom:['يُرسل من بريد','Gönderen hesap','Send from'],mailSugg:['اقتراحات محفوظة','Kayıtlı öneriler','Saved suggestions'],saveReq:['حفظ وطلب الإرسال','Kaydet ve gönderim iste','Save & request sending'],reqSaved:['حُفظ الإيميل ✓ — قل لي «أرسل الطلبية»','E-posta kaydedildi ✓','Email saved ✓ — ask me to send it'],direct:['إرسال مباشر (Gmail المرتبط)','Doğrudan gönder (bağlı Gmail)','Send directly (linked Gmail)'],mailWait:['الإيميل جاهز وينتظر الإرسال','E-posta hazır, gönderim bekliyor','Email ready, waiting to send'],
 sendersT:['بريد كل شركة وتوقيعها','Şirket e-postaları ve imzaları','Company emails and signatures'],signT:['التوقيع','İmza','Signature'],rcptT:['عناوين المستلمين المحفوظة','Kayıtlı alıcılar','Saved recipients'],rcptNone:['تُحفظ العناوين تلقائياً عند أول إرسال','Adresler ilk gönderimde kaydedilir','Addresses are saved on first send'],
+res:['المتابعة الرسمية','Resmi takip','Official follow-up'],rsDn:['خلصت','Kapandı','Closed'],rsNoD:['بلا موعد أخير','Son tarih yok','No last day'],rsLe:['باقي {n} يوم للرد','Cevap için {n} gün','{n} days left to answer'],rsL0:['اليوم آخر يوم للرد','Cevap için son gün bugün','Today is the last day to answer'],rsLt:['فات موعد الرد من {n} يوم','Süre {n} gün önce doldu','The time to answer ended {n} days ago'],
+rsOpN:['{n} ورقة رسمية بدها رد','{n} resmî evrak cevap bekliyor','{n} official papers need an answer'],rsChk:['{n} مواقع بدها فحص','{n} site kontrol bekliyor','{n} sites need a check'],rsAll:['كل المواقع مفحوصة ✓','Bütün siteler kontrol edildi ✓','All sites are checked ✓'],rsRem:['افحص','Kontrol edin','Check'],rsLast:['آخر فحص','Son kontrol','Last check'],rsNoO:['ما في مخالفات ولا تبليغات ولا دعاوى مفتوحة','Açık ceza, tebligat veya dava yok','No open fine, notice or lawsuit'],rsLasts:['آخر فحص للمواقع الرسمية','Resmî sitelerin son kontrolü','Last check of the official sites'],rsLb:['النوع|من وين|وصلت يوم|آخر يوم للرد|رقم الورقة|المبلغ|ملاحظات|كيف خلصت|الملف','Türü|Nereden|Geldiği gün|Cevap için son gün|Evrak no|Tutar|Not|Nasıl kapandı|Dosya','Kind|From where|Day it came|Last day to answer|Number|Amount|Notes|How it ended|File'],rsNev:['ما انفحص بعد','Henüz bakılmadı','Not checked yet'],
+opT:['أوراق الطلبيات','Sipariş evrakı','Order papers'],op1:['ورقة طلبية','Sipariş evrakı','Order paper'],opSig:['مختومة وموقّعة','Kaşeli ve imzalı','Stamped and signed'],opRaw:['كما وصلت','Geldiği gibi','As it came'],
 wx_clear:['صافٍ','Açık','Clear'],wx_partly_cloudy:['غائم جزئياً','Parçalı bulutlu','Partly cloudy'],wx_cloudy:['غائم','Bulutlu','Cloudy'],wx_rain:['ماطر','Yağmurlu','Rain'],wx_drizzle:['رذاذ','Çisenti','Drizzle'],wx_heavy_rain:['مطر غزير','Sağanak','Heavy rain'],wx_snow:['ثلج','Kar','Snow'],wx_thunderstorm:['عاصفة رعدية','Gök gürültülü','Thunderstorm'],wx_fog:['ضباب','Sis','Fog'],
 };
 const LGS=['ar','tr','en'];let LG='ar';try{const v=localStorage.getItem('mt-lang');if(LGS.includes(v))LG=v}catch(e){}
@@ -223,9 +226,10 @@ const coPills=a=>a.length?a.map(c=>`<span class="pill" style="--cc:var(--${c})">
 const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)};
 const dow=s=>new Date(s+'T12:00').getDay();
 const wdn=i=>tx(WDN[i]);
-let CUR=null;try{const c=localStorage.getItem('mt-co');if(c)CUR=c}catch(e){}
+let CUR=null,AT=null;try{localStorage.removeItem('mt-co');const a=JSON.parse(sessionStorage.getItem('mh-at')||'null');if(a&&/^[a-z0-9]{0,16}$/i.test(a.c)&&/^[a-z]{1,8}$/.test(a.v)){AT=a;CUR=a.c||null}}catch(e){}
+function keepAt(){try{sessionStorage.setItem('mh-at',JSON.stringify({c:CUR||'',v:view,o:curO||'',y:Math.round(scrollY),...(view==='oedit'&&draft?{d:draft}:{})}))}catch(e){}}
 const OPEN={};let WX=null;
-let S={items:[],sup:[],log:[],orders:[],docs:[],diib:[],rc:[],sl:[],inv:[],ihr:[],pay:[],kdv:{},acc:{},cfg:{}},view=CUR?'today':'pick',fco=CUR||'sb',ofl='act',q='',sel=null,ref=null,openDone=null,form=null,stk='local',curO=null,draft=null,ASSETS=null,MCP=null;
+let S={items:[],sup:[],log:[],orders:[],docs:[],diib:[],rc:[],sl:[],inv:[],ihr:[],pay:[],op:[],stm:[],res:[],rck:{},kdv:{},acc:{},cfg:{}},view=CUR?'today':'pick',fco=CUR||'sb',ofl='act',q='',sel=null,ref=null,openDone=null,form=null,stk='local',curO=null,draft=null,ASSETS=null,MCP=null;
 const KEYOK=k=>typeof k==='string'&&/^[a-z0-9]{1,16}$/i.test(k);
 const HEXC=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),oneOf=(v,L,d)=>L.includes(v)?v:d;
@@ -252,6 +256,14 @@ for(const k of['rc','sl'])o[k]=recs(d[k],'item src no rno note').map(r=>({id:r.i
 o.inv=recs(d.inv,'no party desc').map(i=>{return{id:i.id,co:okCo(i.co),ty:own(INVT,i.ty)?i.ty:'masraf',no:i.no||'',party:i.party||'?',desc:i.desc||'',d:okDate(i.d)||today(),tm:tmOk(i.tm),amt:pos(i.amt),rate:oneOf(+i.rate,[20,10,1,0],20),tax:pos(i.tax),kg:kg3(pos(i.kg)),pv:/^\d{10}$/.test(i.pv)?i.pv:'',...(k=>({cur:k?i.cur:'TRY',kr:k,fa:k?pos(i.fa):0}))(['USD','EUR'].includes(i.cur)&&pos(i.kr)<1e4?pos(i.kr):0),ur:pos(i.ur)<1e4?pos(i.ur):0,rj:okDate(i.rj)||'',ro:okDate(i.rj)?arr(i.ro).filter(isObj).slice(0,60).map(e=>({r:okId(e.r),kg:kg3(pos(e.kg))})):[],file:fileOk(i.file,'fatura.pdf')}});
 o.docs=recs(d.docs,'t co who note','from exp').map(x=>{const n=x.t||'?';return{id:x.id,t:n,co:okCo(x.co),k:own(DOCK,x.k)?x.k:docK(n),from:x.from||'',exp:x.inf===true?'':x.exp||'',inf:x.inf===true||!x.exp,who:x.who||'',note:x.note||'',file:fileOk(x.file,'belge.pdf')}});
 o.pay=recs(d.pay,'party no bank note').map(p=>({id:p.id,co:okCo(p.co),dir:p.dir==='in'?'in':'out',how:oneOf(p.how,['bank','acc'],'cash'),per:!!p.per,party:p.party||'?',d:okDate(p.d)||today(),tm:tmOk(p.tm),cur:oneOf(p.cur,Object.keys(CURS),'TRY'),amt:pos(p.amt),ur:pos(p.ur)<1e4?pos(p.ur):0,no:p.no||'',bank:p.bank||'',note:p.note||'',oid:p.oid?okId(p.oid):'',pib:/^TR\d{24}$/.test(p.pib)?p.pib:'',file:fileOk(p.file,'dekont.pdf')}));
+const prt=v=>Math.min(2,Math.max(-1,+v||0));
+o.op=recs(d.op,'t no note').map(p=>({id:p.id,co:okCo(p.co),oid:p.oid?okId(p.oid):'',t:p.t||'?',no:p.no||'',note:p.note||'',d:okDate(p.d)||today(),tm:tmOk(p.tm),file:fileOk(p.file,'siparis.pdf'),sf:fileOk(p.sf,'siparis.pdf'),
+mk:arr(p.mk).filter(m=>isObj(m)&&['st','sg','tx','wh'].includes(m.k)).slice(0,200).map(m=>({k:m.k,p:Math.min(999,Math.max(0,m.p|0)),x:prt(m.x),y:prt(m.y),w:prt(m.w),h:prt(m.h),i:m.i?okId(m.i):'',t:okTxt(m.t).slice(0,2000),c:HEXC(m.c)}))}));
+o.stm=recs(d.stm,'n').map(s=>({id:s.id,co:okCo(s.co),k:s.k==='sg'?'sg':'st',n:s.n||'',file:fileOk(s.file,'kase.png')}));
+o.res=recs(d.res,'t no note st rs').map(r=>({id:r.id,co:okCo(r.co),k:own(RKD,r.k)?r.k:'tb',st:okId(r.st||'dvd'),how:r.how==='p'?'p':'e',t:r.t||'?',no:r.no||'',d:okDate(r.d)||today(),due:okDate(r.due),amt:pos(r.amt),note:r.note||'',done:okDate(r.done),rs:r.rs||'',file:fileOk(r.file,'tebligat.pdf')}));
+o.rck={};if(isObj(d.rck))for(const k of Object.keys(d.rck))if(/^[a-z0-9]{1,16}@[a-z0-9]{1,16}$/i.test(k)&&+d.rck[k]>0&&+d.rck[k]<864e13)o.rck[k]=+d.rck[k];
+if(own(c,'rsx'))c.rsx=arr(c.rsx).filter(s=>isObj(s)&&KEYOK(s.k)&&!own(RSV,s.k)&&/^https:\/\/[^\s"'<>\\]{3,300}$/.test(s.u)).slice(0,30).map(s=>({k:s.k,n:okTxt(s.n).slice(0,80)||'?',u:s.u}));
+if(own(c,'rev')){const v={};if(isObj(c.rev))for(const k of Object.keys(c.rev))if(KEYOK(k)&&REV_D.includes(+c.rev[k]))v[k]=+c.rev[k];c.rev=v}
 o.ihr=recs(d.ihr,'no party item note').map(x=>({id:x.id,co:okCo(x.co),no:x.no||'?',party:x.party||'',item:x.item||'',note:x.note||'',d:okDate(x.d)||today(),kg:pos(x.kg),ap:okDate(x.ap),ext:!!x.ext,n15:!!x.n15,iv:x.iv?okId(x.iv):'',out:recs(x.out,'no').map(e=>({id:e.id,d:okDate(e.d)||today(),kg:pos(e.kg),no:e.no||'',iv:e.iv?okId(e.iv):''}))}));
 o.kdv={};if(isObj(d.kdv))for(const k of Object.keys(d.kdv)){const x=d.kdv[k];if(KEYOK(k)&&isObj(x)&&isFinite(x.v))o.kdv[k]={v:+x.v,d:okDate(x.d)||today()}}
 o.acc={};if(isObj(d.acc))for(const k of Object.keys(d.acc))if(/^[a-z0-9]{1,16}@\d{4}-\d\d$/i.test(k)&&+d.acc[k]>0&&+d.acc[k]<864e13)o.acc[k]=+d.acc[k];
@@ -448,7 +460,7 @@ const invL=()=>[t('fType'),t('xNoT'),t('invDate'),t('xDesc'),t('xKg'),t('xKgP'),
 const invV=i=>[tyL(i.ty),i.no,day(i.d,longD),i.desc,i.kg?kgT(i.kg):'',i.kg?liT(i.amt/i.kg,i.ur):'',liT(i.amt,i.ur),i.rate+'% · '+sgnd(invSign(i)*i.tax),liT(i.amt+i.tax,i.ur),i.file.id?i.file.n:'',i.rj?day(i.rj,longD):'',i.fa?ltr(money(i.fa,i.cur)+' · 1 '+CURS[i.cur]+' = '+fmt(i.kr,4)+' ₺'):'',i.ur?ltr('1 $ = '+fmt(i.ur,4)+' ₺'):''];
 const invSub=i=>[INVT[i.ty].n[1],sday(i.d),i.kg?kgT(i.kg):''].filter(Boolean).join(' · ');
 const pdfName=i=>(String(i.no||'').normalize('NFC').replace(/[^\p{L}\p{N}_.-]+/gu,'_').replace(/^[._]+|_+$/g,'').slice(0,90)||'fatura')+'.pdf';
-const fileNm=x=>pdfName({no:'dir'in x?t('pDek')+' '+(x.no||x.party+' '+x.d):'inf'in x?x.t+' - '+coName(x.co):'ino'in x?x.ino||'irsaliye':x.no});
+const fileNm=x=>pdfName({no:'op'in x?x.t+' - '+coName(x.co):'due'in x?tx(RKD[x.k].n)+' '+(x.no||x.t):'dir'in x?t('pDek')+' '+(x.no||x.party+' '+x.d):'inf'in x?x.t+' - '+coName(x.co):'ino'in x?x.ino||'irsaliye':x.no});
 const cKey=n=>String(n||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[ıI]/g,'i').toLowerCase().replace(/\s+/g,' ').trim();
 function trade(co,s){const G=new Map(),N=new Map(),V=new Map(),add=(n,e)=>{const k=cKey(n);if(!G.has(k))G.set(k,{k,r:[]});e.p=String(n||'').trim();G.get(k).r.push(e)},hit=(n,no)=>no?N.get(cKey(n)+'|'+cKey(no)):null;
 S.inv.filter(i=>i.co===co&&invSide(i)===s).forEach(i=>{const e={g:'i',o:i,d:i.d,tm:i.tm,w:[]};add(i.party,e);if(i.rj)return;V.set(i.id,e);if(i.no)N.set(cKey(i.party)+'|'+cKey(i.no),e)});
@@ -465,25 +477,48 @@ const goodsT=r=>[r.item,r.qty?fmt(r.qty,3)+' '+tx(UNITS[r.unit]):'',r.kg?fmt(r.k
 const invCo=e=>[INVT[e.o.ty].n[1],fday(e.d),e.h?t('ihr'):'',!e.w.some(r=>r.kg)&&kgE(e)?kgT(kgE(e)):'',...e.w.map(goodsT)].filter(Boolean).join(' · ');
 const irsT=(r,sl)=>r.irs?t(sl?'xIrsS':'xIrsB')+(r.ino?' · '+r.ino:''):'';
 const irsW=(L,sl,ready)=>L.filter(r=>r.irs).map(r=>({z:irsT(r,sl),...(r.file.id?{f:{i:r.file.id,c:ready?ready(r.file):0,n:pdfName({no:r.ino||'irsaliye'})}}:{})}));
-const filed=()=>S.inv.concat(S.rc,S.sl,S.pay,S.docs).filter(x=>x.file&&x.file.id);
+const opV=p=>({...p,file:p.sf.id?p.sf:p.file,op:1});
+const filed=()=>S.inv.concat(S.rc,S.sl,S.pay,S.docs,S.op.map(opV),S.res).filter(x=>x.file&&x.file.id);
+const kept=()=>filed().concat(S.op.filter(p=>p.sf.id).map(p=>({...p,id:p.id+'~0',op:1})),S.stm).filter(x=>x.file&&x.file.id);
+const REV_D=[1,2,3,7,15,30],RSV={dvd:{n:'Dijital Vergi Dairesi',u:'https://dijital.gib.gov.tr/',e:3,m:'r_dvd',w:['المالية: تبليغات e-Tebligat وغرامات وديون الضريبة','Maliye: e-Tebligat, cezalar ve vergi borçları','Finance: e-Tebligat, fines and tax debts']},
+uets:{n:'UETS e-Tebligat (PTT)',u:'https://www.etebligat.gov.tr/',e:3,m:'r_tb',w:['تبليغات المحاكم والبلديات وباقي الدوائر','Mahkeme, belediye ve diğer kurumların tebligatları','Notices of courts, municipalities and other offices']},
+uyap:{n:'UYAP Vatandaş',u:'https://vatandas.uyap.gov.tr/',e:7,m:'r_da',w:['الدعاوى وملفات التنفيذ (icra)','Dava ve icra dosyaları','Lawsuits and enforcement files']},
+sgk:{n:'SGK İşveren',u:'https://uyg.sgk.gov.tr/IsverenSistemi',e:7,m:'r_sgk',w:['التأمينات: ديون وغرامات العمال','İşveren: prim borcu ve cezalar','Social security: debts and fines']},
+edev:{n:'e-Devlet',u:'https://www.turkiye.gov.tr/',e:7,m:'r_dev',w:['كل الدوائر بمكان واحد: مخالفات سير، ديون، دعاوى','Bütün kurumlar: trafik cezası, borç, dava','All offices in one place: traffic fines, debts, lawsuits']},
+tic:{n:'Ticaret Bakanlığı',u:'https://www.ticaret.gov.tr/',e:15,m:'r_gum',w:['الجمارك والتصدير: غرامات وقرارات','Gümrük ve ihracat: cezalar ve kararlar','Customs and export: fines and decisions']},
+mer:{n:'MERSİS',u:'https://mersis.ticaret.gov.tr/',e:30,m:'r_mer',w:['السجل التجاري: معلومات الشركة وتعديلاتها','Ticaret sicili: şirket bilgileri ve değişiklikler','Trade registry: data of the company and its changes']}};
+const RKD={ce:{n:['مخالفة / غرامة','Ceza','Fine'],m:'r_ce',d:15},od:{n:['أمر دفع','Ödeme emri','Payment order'],m:'r_od',d:15},da:{n:['دعوى','Dava','Lawsuit'],m:'r_da',d:14},ic:{n:['تنفيذ (icra)','İcra takibi','Enforcement'],m:'r_ic',d:7},tb:{n:['تبليغ','Tebligat','Notice'],m:'r_tb',d:15},bo:{n:['دين','Borç','Debt'],m:'r_bo',d:0}};
+const rsSites=()=>Object.keys(RSV).map(k=>({k,...RSV[k],w:tx(RSV[k].w)})).concat(arr(cfg().rsx).map(s=>({...s,w:'',e:7,m:'res',x:1}))).map(s=>({...s,e:(cfg().rev||{})[s.k]||s.e}));
+const rsName=k=>(RSV[k]||arr(cfg().rsx).find(s=>s.k===k)||{n:'—'}).n;
+const rkAt=(co,k)=>+S.rck[co+'@'+k]||0,rkDue=(co,s)=>{const a=rkAt(co,s.k);return!a||diff(today(),ymd(new Date(a)))>=s.e};
+const rkT=a=>{const d=new Date(a),k=ymd(d);return(k===today()?t('today'):k===addD(today(),-1)?t('yest'):sday(k))+' '+z(d.getHours())+':'+z(d.getMinutes())};
+const resOpen=co=>S.res.filter(x=>x.co===co&&!x.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')||b.d.localeCompare(a.d));
+function resSt(x){if(x.done)return{n:null,c:'var(--green)',x:'✓ '+t('rsDn')+' '+fday(x.done)};if(!x.due)return{n:null,c:'var(--amber)',x:t('rsNoD')};const n=diff(x.due,today());return{n,c:n<=3?'var(--red)':n<=10?'var(--amber)':'var(--green)',x:n<0?t('rsLt').replace('{n}',-n):n?t('rsLe').replace('{n}',n):t('rsL0')}}
+const resLine=co=>{const O=resOpen(co),D=rsSites().filter(s=>rkDue(co,s)).length;return O.length?{c:'red',n:O.length,x:t('rsOpN').replace('{n}',O.length)+' · '+resSt(O[0]).x}:D?{c:'amber',n:0,x:t('rsChk').replace('{n}',D)}:{c:'green',n:0,x:t('rsAll')}};
+const resCard=(co,home)=>{const l=resLine(co);return`<button class="fx-r"${l.c==='amber'?'':` style="--amber:var(--${l.c})"`} data-fin="go"${home?` data-co="${co}"`:''} data-k="res">${mot(l.n?resOpen(co).length?RKD[resOpen(co)[0].k].m:'res':'res',46)}<span><b>${home?esc(coName(co))+' · ':''}${t('res')}</b><small class="${l.n?'fx-d':''}">${esc(l.x)}</small></span></button>`};
+function resRemind(){return COK.flatMap(c=>resOpen(c).filter(x=>{const n=resSt(x).n;return n===null||n<=10}).map(x=>'⚠ '+coName(c)+': '+tx(RKD[x.k].n)+' — '+x.t+' · '+resSt(x).x)).concat(rsDueT())}
+function rsDueT(){const G=new Map();for(const c of COK){const D=rsSites().filter(s=>rkDue(c,s));if(!D.length)continue;const x=D.length>2?t('rsChk').replace('{n}',D.length):t('rsRem')+' '+D.map(s=>s.n).join('، ');G.set(x,(G.get(x)||[]).concat(coName(c)))}return[...G].map(([x,L])=>L.join('، ')+': '+x)}
+const resOwn=(co,ready)=>resOpen(co).concat(S.res.filter(x=>x.co===co&&x.done).sort((a,b)=>b.done.localeCompare(a.done)).slice(0,30)).map(x=>{const s=resSt(x);return{t:x.t,k:tx(RKD[x.k].n)+' · '+rsName(x.st),y:RKD[x.k].m,x:s.x+(x.due&&!x.done?' · '+fday(x.due):''),w:!x.done&&s.c.includes('red')?1:0,e:x.done?1:0,v:[tx(RKD[x.k].n),rsName(x.st),day(x.d,longD),x.due?day(x.due,longD):'',x.no,x.amt?money(x.amt,'TRY'):'',x.note,x.rs,x.file.id?x.file.n:''],...(x.file.id?fOf(x,ready):{})}});
+const opsOwn=(co,ready)=>S.op.filter(p=>p.co===co).sort(newF).slice(0,60).map(opV).map(p=>{const o=S.orders.find(o=>o.id===p.oid);return{t:p.t,k:t('op1'),y:p.sf.id?'d_ops':'d_op',x:(p.sf.id?'✓ '+t('opSig'):t('opRaw'))+' · '+fday(p.d),w:0,z:0,v:[t('op1')+(p.no?' · '+p.no:''),day(p.d,longD),'','',[o?o.name:'',p.note].filter(Boolean).join(' · '),p.file.n],...(p.file.id?fOf(p,ready):{})}});
 const payF=p=>!!p.file.id&&p.how!=='acc';
 const fOf=(x,ready)=>({f:{i:x.file.id,c:ready?ready(x.file):0,n:fileNm(x)}});
 function trOwn(co,lim,ready){const A=[1,-1].flatMap(s=>trade(co,s).map(g=>({n:g.n,s,r:g.r}))),sm=R=>{const q=trSum(R);return{c:R.length,a:q.a,x:q.x}},K=new Set(A.flatMap(g=>g.r).sort(newF).slice(0,lim));
 return{c:A.map(g=>[trSum(g.r).v,g]).sort((a,b)=>b[0]-a[0]).map(([,g])=>({n:g.n,s:g.s,p:sm(g.r),q:[...new Set(g.r.map(e=>e.d.slice(0,7)))].slice(0,36).concat([...new Set(g.r.map(e=>e.d.slice(0,4)))].slice(0,8)).map(m=>({k:m,...sm(g.r.filter(e=>e.d.startsWith(m)))})),
 r:g.r.filter(e=>K.has(e)).map(e=>{const o=e.o;return e.g==='i'?{d:e.d,t:o.no,m:invCo(e),a:amtT(o),...(o.rj?{y:'rej',j:t('cJ1')}:{y:o.ty}),f:o.file.id,w:irsW(e.w,g.s<0,ready)}:e.g==='h'?{d:e.d,t:o.no,m:[t('ihr'),o.item,fday(e.d)].filter(Boolean).join(' · '),a:kgT(o.kg),y:'exp'}:e.g==='p'?{d:e.d,t:payT(o),m:[fday(e.d),o.per?t('pPer'):'',o.note].filter(Boolean).join(' · '),a:payS(o),y:payM(o),w:payF(o)?[{z:t('pFile')+(o.no?' · '+o.no:''),y:'dek',...fOf(o,ready)}]:[]}:{d:e.d,t:rnoT(o)||o.item,m:goodsT(o.rno?o:{...o,item:''})+' · '+fday(e.d),a:rcTot(o)?money(rcTot(o),o.cur):'',y:g.s>0?'rcv':'shop',b:e.g,w:irsW([o],g.s<0,ready)}})}))}}
 const FILES={get:id=>FID.test(id)?IDB.get('f:'+id):Promise.resolve(null),put:(id,r)=>IDB.set('f:'+id,r),del:id=>IDB.del('f:'+id)};
-async function filesTidy(){try{const used=new Set(filed().map(i=>i.file.id)),L=(await IDB.keys()).filter(k=>typeof k==='string'&&k.startsWith('f:')).map(k=>k.slice(2)).filter(id=>!used.has(id));if(!L.length)return;
+async function filesTidy(){try{const used=new Set(kept().map(i=>i.file.id)),L=(await IDB.keys()).filter(k=>typeof k==='string'&&k.startsWith('f:')).map(k=>k.slice(2)).filter(id=>!used.has(id));if(!L.length)return;
 const left=new Set(L);for(const k of await snapList()){const s=await IDB.snapGet(k);for(const id of left)if(s&&String(s.data).includes(id))left.delete(id)}
-for(const id of left){const r=await FILES.get(id);if(r&&r.at<Date.now()-864e5&&!filed().some(i=>i.file.id===id))await FILES.del(id)}}catch(e){console.warn('files',e)}}
+for(const id of left){const r=await FILES.get(id);if(r&&r.at<Date.now()-864e5&&!kept().some(i=>i.file.id===id))await FILES.del(id)}}catch(e){console.warn('files',e)}}
 const mot=(k,s)=>window.MOT?window.MOT(k,s):'';
 const rdBtn=s=>`<label class="fx-rd">${mot('read',s?40:54)}<span><b>${t('rd')}</b>${s?'':`<small>${t('rdH')}</small>`}</span><input type="file" data-rd multiple accept="application/pdf,.pdf,image/*"></label>`;
 function finBox(){const co=CUR,b=kdvBal(co),a=accSt(co),n=L=>L.filter(x=>x.co===co).length,set=S.kdv[co]||n(S.inv);
-return`${a.on?`<button class="fx-r" data-fin="go" data-k="acc">${mot('accon',46)}<span><b>${t('acc')} — ${esc(ymName(a.ym))}</b><small>${esc(accTxt(co))}</small></span></button>`:''}${ihrCard(co)}${rdBtn(true)}${sec('fb',t('finT'),set?'KDV '+esc(balT(b.v)):null,`
+return`${a.on?`<button class="fx-r" data-fin="go" data-k="acc">${mot('accon',46)}<span><b>${t('acc')} — ${esc(ymName(a.ym))}</b><small>${esc(accTxt(co))}</small></span></button>`:''}${ihrCard(co)}${resCard(co)}${rdBtn(true)}${sec('fb',t('finT'),set?'KDV '+esc(balT(b.v)):null,`
   <button class="fx-k" data-fin="go" data-k="kdv" style="--cc:var(--${co})">${mot('kdv',54)}<span class="sub">${t('kdv')}</span>${set?`<b class="fx-big ${b.v<0?'fx-d':''}">${esc(balT(b.v))}</b><span class="fx-m">${t('xIn')} <b class="fx-u">${esc(sgnd(b.i))}</b> · ${t('xOut')} <b class="fx-d">${esc(sgnd(-b.u))}</b></span>`:`<b>${t('xSetK')}</b>`}</button>
   <div class="fx-2"><button class="kpi" data-fin="go" data-k="rcv">${mot('rcv',44)}<div><b>${n(S.rc)}</b><span>${t('rcv')}</span></div></button><button class="kpi" data-fin="go" data-k="invs">${mot('buy',44)}<div><b>${n(S.inv)}</b><span>${t('invs')}</span></div></button><button class="kpi fx-w" data-fin="go" data-k="ihr">${mot('exp',50)}<div><b>${esc(kgT(kg3(ihrIn(co).reduce((s,x)=>s+ihrSt(x).left,0))))}</b><span>${t('ihr')} — ${t('iLeft')}</span></div></button>${[['sup','fac',1],['byr','shop',-1]].map(([k,p,s])=>`<button class="kpi" data-fin="go" data-k="${k}">${mot(p,44)}<div><b>${trade(co,s).length}</b><span>${t(k)}</span></div></button>`).join('')}<button class="kpi fx-w" data-fin="go" data-k="pays">${mot('pays',50)}<div><b>${n(S.pay)}</b><span>${t('pays')}</span><small>${esc(payMon(co))}</small></div></button></div>`,false)}`}
 const payMon=co=>{const m=today().slice(0,7);return payTot(S.pay.filter(p=>p.co===co&&p.d.startsWith(m)))};
 function finHome(){const due=COK.filter(c=>accSt(c).on),K=COK.filter(c=>S.kdv[c]||S.inv.some(i=>i.co===c)),M=S.rc.map(r=>[r,'rcv',r.item,rcvSub(r),rcTot(r)?money(rcTot(r),r.cur):'','rcv']).concat(S.inv.map(i=>[i,'invs',i.party,(i.rj?t('cJ1')+' · ':'')+invSub(i),amtT(i),i.rj?'rej':i.ty]),S.pay.map(p=>[p,'pays',p.party,paySub(p),payS(p),payM(p)])).filter(m=>CO[m[0].co]).sort((a,b)=>newF(a[0],b[0])).slice(0,6);
-return due.map(c=>`<button class="fx-r" data-fin="go" data-co="${c}" data-k="acc">${mot('accon',46)}<span><b>${t('acc')} — ${esc(ymName(accSt(c).ym))}</b><small>${esc(coName(c))} · ${esc(accTxt(c))}</small></span></button>`).join('')+COK.map(c=>ihrCard(c,true)).join('')+
+return due.map(c=>`<button class="fx-r" data-fin="go" data-co="${c}" data-k="acc">${mot('accon',46)}<span><b>${t('acc')} — ${esc(ymName(accSt(c).ym))}</b><small>${esc(coName(c))} · ${esc(accTxt(c))}</small></span></button>`).join('')+COK.map(c=>ihrCard(c,true)).join('')+COK.filter(c=>resOpen(c).length).map(c=>resCard(c,true)).join('')+
+(COK.length?sec('hr',t('res'),COK.reduce((a,c)=>a+resOpen(c).length,0)||null,COK.map(c=>{const l=resLine(c);return`<button class="fx-mv" data-fin="go" data-co="${c}" data-k="res">${mot('res',36)}<span><b style="color:var(--${c})">${esc(coName(c))}</b><small class="${l.c==='green'?'fx-u':l.n?'fx-d':''}">${esc(l.x)}</small></span></button>`}).join(''),false,COK.some(c=>resOpen(c).length)?'red':''):'')+
 (K.length?sec('hk',t('kdv'),K.length,K.map(c=>{const b=kdvBal(c);return`<button class="fx-mv" data-fin="go" data-co="${c}" data-k="kdv"><span><b style="color:var(--${c})">${esc(coName(c))}</b><small>${esc(sgnd(b.i))} · ${esc(sgnd(-b.u))}</small></span><b class="${b.v<0?'fx-d':''}">${esc(balT(b.v))}</b></button>`}).join(''),false):'')+
 (S.pay.length||COK.some(c=>payDueL(c).length)?sec('hp',t('pays'),COK.reduce((a,c)=>a+counts(c).pay,0)||null,COK.map(c=>{const D=payDueL(c),o=D[0],w=o&&diff(payDue(o),today())<=7;return`<button class="fx-mv" data-fin="go" data-co="${c}" data-k="pays">${mot(w?'late':'pays',36)}<span><b style="color:var(--${c})">${esc(coName(c))}</b><small>${esc(payMon(c)||t('pNone'))}</small>${o?`<small class="${w?'fx-d':''}">${t('payDue')}: ${D.length} · ${esc(payDueT(o))}</small>`:''}</span></button>`}).join(''),false,COK.some(c=>counts(c).pay)?'red':''):'')+
 (COK.length?sec('hd',t('dAll'),COK.reduce((a,c)=>a+docsOf(c).length,0)||null,COK.map(c=>{const D=docsOf(c),W=D.filter(docWarn);return`<button class="fx-mv" data-fin="go" data-co="${c}" data-k="docs">${mot(W.length?'late':'docs',36)}<span><b style="color:var(--${c})">${esc(coName(c))}</b><small>${esc(D.length?t('dN').replace('{n}',D.length):t('dZ'))}</small>${W.slice(0,3).map(d=>`<small class="fx-d">${esc(d.t)} · ${esc(docSt(d).x)}</small>`).join('')}</span></button>`}).join(''),false,S.docs.some(d=>CO[d.co]&&docWarn(d))?'red':''):'')+
@@ -496,13 +531,14 @@ const docLeft=d=>diff(d.exp,today());
 const docC=n=>n<=7?'var(--red)':n<=30?'var(--amber)':'var(--green)';
 const docT=n=>n<0?`${t('expired')} ${-n} ${t('days')}`:n===0?t('expToday'):`${t('left')} ${n} ${t('days')}`;
 function counts(co){co=co||fco;const tt=today(),o=open().filter(i=>cosOf(i).includes(co));const act=S.orders.filter(x=>x.buyer===co&&oState(x)!=='done');
-return{acc:accSt(co).on?1:0,ihr:ihrWarn(co).length,late:o.filter(i=>i.due<tt).length,tod:o.filter(i=>i.due===tt).length,ord:act.length,ordWarn:act.filter(x=>urgentAlerts(x).length).length,
+const rsn=resOpen(co).length;
+return{rsn,res:rsn+(rsSites().some(s=>rkDue(co,s))?1:0),acc:accSt(co).on?1:0,ihr:ihrWarn(co).length,late:o.filter(i=>i.due<tt).length,tod:o.filter(i=>i.due===tt).length,ord:act.length,ordWarn:act.filter(x=>urgentAlerts(x).length).length,
 pay:S.orders.filter(x=>x.buyer===co&&sdone(x,'recv')&&!x.paidAt&&diff(payDue(x),tt)<=7).length,docs:S.docs.filter(d=>d.co===co&&d.exp&&docLeft(d)<=30).length,diib:arr(S.diib).filter(x=>x.co===co&&diibWarn(x)).length,mails:arr(S.mails).filter(m=>m.co===co&&m.st!=='sent').length,done:S.log.filter(l=>l.d===tt&&l.ty!=='order'&&arr(l.cos).includes(co)).length}}
-const alertN=co=>{const n=counts(co);return n.acc+n.ihr+n.late+n.tod+(n.ordWarn||0)+n.pay+n.docs+n.diib+n.mails};
+const alertN=co=>{const n=counts(co);return n.acc+n.ihr+n.res+n.late+n.tod+(n.ordWarn||0)+n.pay+n.docs+n.diib+n.mails};
 const diibEnd=x=>[x.end,x.ext].filter(Boolean).sort().pop()||'';const diibEx=x=>arr(x.ex).reduce((s,e)=>s+num(e.amt),0);const diibRem=x=>num(x.total)-diibEx(x);
 const diibWarn=x=>diibEnd(x)&&diibRem(x)>0&&diff(diibEnd(x),today())<=60;
 const logoSvg=(sz)=>{const b=brand();return`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="${b.c}"/>${b.p}</svg>`};
-const NAVL=[['pick','home','#19c3a6'],['today','today','#2f6fed'],['orders','truck','#d98a00'],['olog','log','#8b5cf6'],['rcv','order','#14b8a6'],['invs','bill','#f97316'],['pays','pay','#10b981'],['sup','sup','#db2777'],['byr','shop','#16a34a'],['kdv','scale','#eab308'],['ihr','truck','#0284c7'],['acc','bell','#f43f5e'],['mails','mail','#0ea5e9'],['diib','paper','#e5383b'],['docs','docs','#0e9f9a'],['log','next','#64748b'],['cust','sup','#25d366'],['set','set','#94a3b8']];
+const NAVL=[['pick','home','#19c3a6'],['today','today','#2f6fed'],['orders','truck','#d98a00'],['olog','log','#8b5cf6'],['rcv','order','#14b8a6'],['invs','bill','#f97316'],['pays','pay','#10b981'],['sup','sup','#db2777'],['byr','shop','#16a34a'],['kdv','scale','#eab308'],['ihr','truck','#0284c7'],['acc','bell','#f43f5e'],['mails','mail','#0ea5e9'],['diib','paper','#e5383b'],['docs','docs','#0e9f9a'],['res','alert','#ef4444'],['log','next','#64748b'],['cust','sup','#25d366'],['set','set','#94a3b8']];
 const langBtns=()=>`<div class="langs">${LGS.map(l=>`<button type="button" data-lang="${l}" aria-pressed="${LG===l}">${{ar:'عربي',tr:'TR',en:'EN'}[l]}</button>`).join('')}</div>`;
 const PH='0530 866 8226',PHL='+905308668226',EM='suhaib.abojad.2628@gmail.com';
 const credHtml=big=>big?`<div class="credc"><p>${t('cred1')} <b>Suhaib Ahmed</b><br><span class="sub">${t('cred2')}</span></p><p><a href="tel:${PHL}" dir="ltr">📞 ${PH}</a><br><a href="mailto:${EM}" dir="ltr">✉ ${EM}</a></p></div>`
@@ -510,7 +546,7 @@ const credHtml=big=>big?`<div class="credc"><p>${t('cred1')} <b>Suhaib Ahmed</b>
 const isCur=k=>view===k||(k==='orders'&&(view==='oedit'||view==='odet'));
 function side(){const b=brand(),logo=`<div class="logo">${logoSvg(38)}<div><b>${esc(tx(b.n))}</b><small>${esc(tx(b.s))}</small></div></div>`;
 const foot=`<div class="foot">${langBtns()}<div class="st">${esc(t(STX[stk]))}</div><div class="cr">${t('cred1')} Suhaib Ahmed<br><a href="tel:${PHL}" dir="ltr">${PH}</a></div></div>`;
-const c=CUR?counts():{},bd=CUR?{today:c.late+c.tod,orders:c.ordWarn||0,pays:c.pay,acc:c.acc,ihr:c.ihr,docs:c.docs,diib:c.diib,mails:c.mails}:{};
+const c=CUR?counts():{},bd=CUR?{today:c.late+c.tod,orders:c.ordWarn||0,pays:c.pay,acc:c.acc,ihr:c.ihr,docs:c.docs,res:c.res,diib:c.diib,mails:c.mails}:{};
 const nav=L=>L.map(([k,i,col])=>`<button class="nav" data-v="${k}" style="--nc:${col}" aria-current="${isCur(k)}"><span class="ni">${ic(i,18)}</span><span>${esc(t(k))}</span>${bd[k]?`<b class="${(k==='today'&&c.late)||k!=='today'?'r':''}">${bd[k]}</b>`:''}</button>`).join('');
 if(!CUR){$('#side').innerHTML=logo+nav(NAVL.filter(([k])=>k==='pick'||k==='set'||(k==='cust'&&isAdmin())))+foot;return}
 $('#side').innerHTML=logo+`<button class="cosw" id="cosw" style="--cc:var(--${CUR})"><span>${esc(coName(CUR))}<small>${t('switchCo')} ⇄</small></span>${(()=>{const o=COK.filter(k=>k!==CUR).reduce((a,k)=>a+alertN(k),0);return o?`<span class="wb sm" style="position:static;margin-inline-start:auto">${o}</span>`:''})()}</button>`+
@@ -523,7 +559,7 @@ function dockMag(x){dockX=x;for(const b of $('#bnav').children){if(x===null){b.s
 ['pointerdown','pointermove','pointerover'].forEach(n=>$('#bnav').addEventListener(n,e=>dockMag(e.clientX)));
 $('#bnav').addEventListener('pointerleave',()=>dockMag(null));['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(dockX!==null&&e.pointerType!=='mouse')setTimeout(()=>dockMag(null),180)}));
 const drawer=on=>{$('#side').classList.toggle('on',on);$('#scrim').classList.toggle('on',on)};
-function goTo(v){if(v==='pick'){CUR=null;try{localStorage.removeItem('mt-co')}catch(x){}}if(v==='odet')draft=null;if(!(MONV.includes(v)&&MONV.includes(view)))MON='';MOP='';view=v;openDone=null;sel=null;render();scrollTo(0,0);const el=$('#view');el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}
+function goTo(v){if(v==='pick')CUR=null;if(v==='odet')draft=null;if(!(MONV.includes(v)&&MONV.includes(view)))MON='';MOP='';view=v;openDone=null;sel=null;render();scrollTo(0,0);const el=$('#view');el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin')}
 function chips(extra){return`<div class="tool">${extra||''}<input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(q)}"></div>`}
 const coPick=(name,on,multi)=>`<span class="cop">${COK.map(c=>`<label class="cob" style="--cc:var(--${c})"><input type="${multi?'checkbox':'radio'}" name="${name}" value="${c}"${arr(on).includes(c)?' checked':''}><span>${esc(coName(c))}</span></label>`).join('')}</span>`;
 const isOpen=(k,d)=>k in OPEN?OPEN[k]:!!d;
@@ -549,7 +585,7 @@ const kuBox=()=>KU?KU.box(LG,isOpen('ku',false)):'';
 const SEEN=(()=>{try{const j=JSON.parse(localStorage.getItem('mh-seen')||'{}');return isObj(j)?j:{}}catch(e){return{}}})();
 function seenT(co){const a=own(SEEN,co)?+SEEN[co]:0;if(!(a>0))return'';const d=new Date(a),k=ymd(d);return(k===today()?t('today'):k===addD(today(),-1)?t('yest'):sday(k))+' '+z(d.getHours())+':'+z(d.getMinutes())}
 const seenBar=co=>isAdmin()&&seenT(co)?`<p class="seen">${mot('seen',30)}<span>${t('seenS')}: <b>${esc(seenT(co))}</b></span></p>`:'';
-function vPick(){return hero(true)+kuBox()+`<h2 style="font-size:20px">${t('pickT')}</h2><div class="picks" style="grid-template-columns:repeat(${Math.min(COK.length,3)||1},minmax(0,1fr))">${COK.map(c=>{const n=counts(c);const an=alertN(c);return`<button class="pick" data-pick="${c}" style="--cc:var(--${c})">${an?`<span class="wb">${an>99?'99+':an}</span>`:''}<b>${esc(coName(c))}</b><small>${esc(OFF[c])}</small><span class="n">${n.late?`<span class="badge" style="--bc:var(--red)">${n.late} ${t('late')}</span>`:''}<span class="badge" style="--bc:var(--on)">${n.tod} ${t('dueToday')}</span><span class="badge" style="--bc:var(--amber)">${n.ord} ${t('openOrders')}</span>${n.diib?`<span class="badge" style="--bc:var(--red)">DİİB ${n.diib}</span>`:''}</span>${isAdmin()&&seenT(c)?`<small class="seen">${mot('seen',24)}<span>${t('seenS')}<b>${esc(seenT(c))}</b></span></small>`:''}</button>`}).join('')}</div>`+finHome()+credHtml(true)}
+function vPick(){return hero(true)+kuBox()+`<h2 style="font-size:20px">${t('pickT')}</h2><div class="picks" style="grid-template-columns:repeat(${Math.min(COK.length,3)||1},minmax(0,1fr))">${COK.map(c=>{const n=counts(c);const an=alertN(c);return`<button class="pick" data-pick="${c}" style="--cc:var(--${c})">${an?`<span class="wb">${an>99?'99+':an}</span>`:''}<b>${esc(coName(c))}</b><small>${esc(OFF[c])}</small><span class="n">${n.late?`<span class="badge" style="--bc:var(--red)">${n.late} ${t('late')}</span>`:''}<span class="badge" style="--bc:var(--on)">${n.tod} ${t('dueToday')}</span><span class="badge" style="--bc:var(--amber)">${n.ord} ${t('openOrders')}</span>${n.diib?`<span class="badge" style="--bc:var(--red)">DİİB ${n.diib}</span>`:''}${n.rsn?`<span class="badge" style="--bc:var(--red)">⚠ ${t('res')} ${n.rsn}</span>`:''}</span>${isAdmin()&&seenT(c)?`<small class="seen">${mot('seen',24)}<span>${t('seenS')}<b>${esc(seenT(c))}</b></span></small>`:''}</button>`}).join('')}</div>`+finHome()+credHtml(true)}
 function task(it,late){const k=TYC[it.ty]?it.ty:'other',key='t'+it.id;
 return`<details class="task${late?' late':''}" data-id="${esc(it.id)}" data-k="${key}" style="--cc:var(--${CUR})"${isOpen(key,openDone===it.id)?' open':''}>
   <summary><button class="ck" data-a="done" aria-label="${esc(t('done'))}">${openDone===it.id?ic('check',16):''}</button><span class="tm">${it.tm?esc(it.tm):'—'}</span><span class="tt">${esc(it.t)}${it.who?`<small>${esc(it.who)}</small>`:''}</span>${it.pr?`<span class="urg">${esc(t('fUrg'))}</span>`:''}${late||view!=='today'?`<span class="dd">${esc(sday(it.due))}</span>`:''}<span class="tile sm" style="--c:${TYC[k]}">${ic(k,16)}</span><i class="chev"></i></summary>
@@ -569,7 +605,7 @@ const dx=arr(S.diib).filter(x=>x.co===CUR&&diibWarn(x));
 const g={};N.forEach(i=>(g[i.due]=g[i.due]||[]).push(i));
 return hero(true)+seenBar(CUR)+kuBox()+`
   <div class="kpis">${kp.map(([l,i,col,n,v])=>`<button class="kpi" data-v="${v}"><div class="t" style="--c:${col}">${ic(i,22)}</div><div><b style="${l==='late'&&n?'color:var(--red)':''}">${n}</b><span>${t(l)}</span></div></button>`).join('')}</div>
-  ${finBox()}
+  ${finBox()}${ofBox('stmBox')}
   <div class="week">${week}</div>
   <div class="cols"><section>
    <div class="btns" style="margin-bottom:10px"><button id="copy">${ic('copy',16)} ${t('copySum')}</button></div><form class="quick" id="quick"><input name="t" placeholder="${esc(t('quickPh').split(/[،,:]/)[0])}" autocomplete="off"><button class="pri" aria-label="${esc(t('add'))}">${ic('plus',18)}</button></form>
@@ -592,7 +628,7 @@ return`<details class="orow" data-k="${k}" style="--cc:${cu?SD[cu][0]:'var(--non
 function vOrders(){const mine=S.orders.filter(o=>o.buyer===CUR),L=mine.filter(o=>oState(o)===ofl&&mq(o.name,o.mf,o.no,o.notes,struct(o))).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
 const n=k=>mine.filter(o=>oState(o)===k).length;
 const fl=`<span class="cop">${[['act','fActive'],['pay','fPay'],['done','fDone']].map(([k,l])=>`<button class="chip" data-ofl="${k}" aria-pressed="${ofl===k}" style="--cc:var(--ink)">${t(l)} (${n(k)})</button>`).join('')}</span>`;
-return`<div class="top"><div><h1>${t('orders')}</h1><p class="sub">${esc(coName(CUR))} · ${t('ordersSub')}</p></div><button class="pri" data-v="oedit">${ic('plus',18)} ${t('newOrder')}</button></div>`+chips(fl)+
+return`<div class="top"><div><h1>${t('orders')}</h1><p class="sub">${esc(coName(CUR))} · ${t('ordersSub')}</p></div><button class="pri" data-v="oedit">${ic('plus',18)} ${t('newOrder')}</button></div>`+ofBox('opBox','')+chips(fl)+
 (L.length?L.map(oRow).join(''):`<div class="empty">${t('ordersEmpty')}</div>`)}
 function vOLog(){const L=S.orders.filter(o=>o.buyer===CUR&&mq(o.name,o.mf,o.no)).sort((a,b)=>(b.created||'').localeCompare(a.created||'')),g={};
 L.forEach(o=>{const m=(o.created||today()).slice(0,7);(g[m]=g[m]||[]).push(o)});
@@ -669,6 +705,7 @@ return`<div class="top"><div><h1>${esc(o.name)}</h1><p class="sub">${oBadge(o)} 
   <div class="dgrid"><section>
    <div class="panel"><div class="big"><b>${p}%</b>${segBar(o)}</div>${al.map(x=>`<div class="al" style="--ac:${x.c};margin-top:6px"><span>${esc(x.m)}</span>${x.k?`<button data-st="${x.k}">${t('done')}</button>`:''}</div>`).join('')}${!al.length&&isDone(o)?`<div class="al" style="--ac:var(--green)"><span>${t('finished')}</span></div>`:''}</div>
    ${sec('df',t('s1'),null,`<div class="facts">${F.map(([k,v])=>`<div><small>${esc(k)}</small><b>${/^[\d$€₺A-Za-z]/.test(String(v))?`<bdi dir="ltr">${esc(v)}</bdi>`:esc(v)}</b></div>`).join('')}</div>`,false)}
+   ${ofBox('opBox',o.id)}
    ${o.notes||o.net?`<div class="panel" style="margin-top:12px">${o.net?`<p style="margin:0 0 6px;font-weight:600">✓ ${t('net')}</p>`:''}${o.notes?`<p class="note" style="margin:0">${esc(o.notes)}</p>`:''}</div>`:''}
    ${safeImg(o.img)||o.wt?`<div class="panel" style="margin-top:12px"><h3>${t('s9')}</h3>${o.wt&&/^https:\/\//.test(o.wt)?`<a href="${esc(o.wt)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(o.wt)}</a>`:esc(o.wt)}${safeImg(o.img)?`<img class="thumb" src="${esc(safeImg(o.img))}" alt="">`:''}</div>`:''}
    ${sdone(o,'recv')||o.inv==='ihr'?sec('dp',t('pay'),null,`<div class="grid">
@@ -757,13 +794,15 @@ return`<div class="top"><div><h1>${t('set')}</h1></div></div>
   <div class="panel"><h3>${ic('lock',18)} ${t('pinT')}</h3><p class="sub" style="margin:0 0 10px">${c.pin?t('pinOn'):t(isAdmin()?'pinHint':'pinHintO')}</p><form id="pinf" class="grid" style="grid-template-columns:minmax(0,1fr)"><label>${t('pinNew')}<input id="pinNew" type="password" autocomplete="new-password"></label><div class="acts"><button class="pri">${c.pin?t('pinChange'):t('pinSet')}</button>${c.pin?`<button type="button" id="lockNow">${t('lockNow')}</button>${isAdmin()?'':`<button type="button" id="pinOff" class="del">${t('pinOff')}</button>`}`:''}</div></form></div>
   ${nPanel()}</aside></div>`}
 const vFin=()=>MOD.fin?MOD.fin.view(view):lazyView('fin');
+const ofBox=(f,...a)=>{if(MOD.of)return MOD.of[f](...a);if(!OFW){OFW=1;need('of').then(ofShow).catch(()=>{}).then(()=>{OFW=0})}return''};let OFW=0;
+const ofShow=()=>{if(!['today','orders','odet'].includes(view)||shut())return;const a=document.activeElement;if(a&&a.matches('#view input,#view textarea'))setTimeout(ofShow,500);else render()};
 function render(){document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';document.title=tx(brand().n);
 syncCos();document.documentElement.style.setProperty('--glow',CUR?`var(--${CUR})`:'var(--brand)');
 if(shut()){['side','bar','bnav','cred','dl-sup','dl-addr'].forEach(k=>{$('#'+k).innerHTML=''});$('#view').innerHTML=skel();return}
 if(view==='cust'&&!isAdmin())view='today';if(!CUR&&view!=='set'&&view!=='cust')view='pick';
-let h;try{side();bar();h=topBars()+({pick:vPick,rcv:vFin,invs:vFin,kdv:vFin,ihr:vFin,acc:vFin,cust:()=>MOD.adm?MOD.adm.view():lazyView('adm'),mails:vMails,olog:vOLog,diib:vDiib,today:vToday,next:vNext,orders:vOrders,oedit:vOEdit,odet:vODet,docs:vFin,pays:vFin,sup:vFin,byr:vFin,log:vLog,set:vSet}[view]||vToday)()}
+let h;try{side();bar();h=topBars()+({pick:vPick,rcv:vFin,invs:vFin,kdv:vFin,ihr:vFin,acc:vFin,cust:()=>MOD.adm?MOD.adm.view():lazyView('adm'),mails:vMails,olog:vOLog,diib:vDiib,today:vToday,next:vNext,orders:vOrders,oedit:vOEdit,odet:vODet,docs:vFin,pays:vFin,sup:vFin,byr:vFin,res:()=>MOD.of?MOD.of.view():lazyView('of'),log:vLog,set:vSet}[view]||vToday)()}
 catch(e){console.error(e);h=`<div class="empty">${t('viewErr')}<div class="acts" style="justify-content:center;margin-top:12px"><button data-v="today">${t('today')}</button><button class="pri" data-bknow>${t('bkOut')}</button></div></div>`}
-$('#view').innerHTML=h;if(view==='set')foldSet();
+$('#view').innerHTML=h;if(view==='set')foldSet();if(MOD.of)MOD.of.after();keepAt();
 $('#dl-sup').innerHTML=S.sup.map(s=>`<option value="${esc(s.n)}">`).join('');
 $('#dl-mat').innerHTML=MATS.map(m=>`<option value="${m}">`).join('');$('#dl-mic').innerHTML=MICS.map(m=>`<option value="${m}">`).join('');
 $('#dl-addr').innerHTML=(arr(cfg().addrs).length?cfg().addrs:DEFADDR).map(a=>`<option value="${esc(a.a)}">`).join('')+CITIES.map(c=>`<option value="${esc(c)}">`).join('');
@@ -795,7 +834,7 @@ const rs=$('#frm [name=rep]');if(rs){const tg=()=>{$('#dsel').hidden=rs.value!==
 $('#ov').classList.add('on');setTimeout(()=>{const x=$('#frm').querySelector('input:not([type=checkbox]):not([type=radio]),select');if(x)x.focus()},30)}
 const closeF=()=>{$('#ov').classList.remove('on');form=null};
 function openDlg(f,h){form=f;$('#frm').innerHTML=h;$('#ov').classList.add('on');$('#ov').scrollTop=0}
-$('#frm').addEventListener('submit',e=>{e.preventDefault();if(!form||shut())return;if(form.fin){MOD.fin.save(form);return}if(form.kind==='mail'){saveMail(false);return}
+$('#frm').addEventListener('submit',e=>{e.preventDefault();if(!form||shut())return;if(form.mod){MOD[form.mod].save(form);return}if(form.fin){MOD.fin.save(form);return}if(form.kind==='mail'){saveMail(false);return}
 const d=F[form.kind],fm=e.target,v={};
 d.f.forEach(([k,,ty])=>{v[k]=ty==='cos'?[...fm.querySelectorAll('[name=cos]:checked')].map(x=>x.value):ty==='co1'?((fm.querySelector('[name=co]:checked')||{}).value||''):ty==='days'?[...fm.querySelectorAll('[name=rd]:checked')].map(x=>+x.value):ty==='mdays'?[...fm.querySelectorAll('[name=md]:checked')].map(x=>+x.value):ty==='dates'?fDates.slice():ty==='chk'?fm[k].checked:fm[k].value.trim()});
 if(form.kind==='item'&&!v.cos.length){$('#ferr').textContent=t('pickCo');return}
@@ -840,6 +879,7 @@ else if(mf.dataset.c==='1'){S.mails=S.mails.filter(x=>x!==m);save();render();toa
 if(T.closest('#ownsum')){drawer(false);const ph=(cosList().find(x=>x.k===CUR)||{}).ph,w=window.open('about:blank','_blank');ownerLink(CUR).then(u=>{const m=ownerSummary(CUR)+'\n\n🔗 '+u;if(w)w.location=waTo(phoneIntl(ph),m);else location.href=waTo(phoneIntl(ph),m)});return}
 const mb=T.closest('[data-mon]');if(mb){setMon(mb.dataset.mon);return}const mo=T.closest('[data-mop]');if(mo){MOP=MOP===mo.dataset.mop?'':mo.dataset.mop;render();return}
 if(T.closest('[data-fin]')){need('fin').then(m=>{m.click(T);hist()}).catch(er=>{if(!er||er.message!=='version')toast(t('netErr'))});return}
+if(T.closest('[data-of]')){need('of').then(m=>{m.click(T);hist()}).catch(er=>{if(!er||er.message!=='version')toast(t('netErr'))});return}
 if(MOD.adm&&isAdmin()&&MOD.adm.click(T))return;
 if(T.closest('#bkOutB,[data-bknow]')){backupOut();return}
 if(T.closest('#bkInB,#gRestore')){$('#bkFile').click();return}
@@ -854,7 +894,7 @@ if(T.closest('#botb')){const b=$('#bot');if(!b.hidden){b.hidden=true;return}b.hi
 need('bot').then(m=>{m.draw();setTimeout(()=>$('#boti').focus(),30)}).catch(er=>{b.hidden=true;if(!er||er.message!=='version')toast(t('netErr'))});return}
 if(T.closest('#botx')){$('#bot').hidden=true;return}
 const kb=T.closest('[data-kb]');if(kb){if(MOD.bot)MOD.bot.kb(kb.dataset.kb);return}
-const pk=T.closest('[data-pick]');if(pk){CUR=fco=pk.dataset.pick;try{localStorage.setItem('mt-co',CUR)}catch(x){}view='today';sel=null;render();scrollTo(0,0);return}
+const pk=T.closest('[data-pick]');if(pk){CUR=fco=pk.dataset.pick;view='today';sel=null;render();scrollTo(0,0);return}
 const op=T.closest('[data-open]');if(op&&!T.closest('[data-st]')){curO=op.dataset.open;view='odet';render();scrollTo(0,0);return}
 const exr=T.closest('[data-exrm]');if(exr){const x=arr(S.diib).find(r=>r.id===exr.closest('[data-xid]').dataset.xid);if(x){x.ex=arr(x.ex).filter(q2=>q2.id!==exr.dataset.exrm);save();render()}return}
 const dxe=T.closest('[data-dxe]');if(dxe){const x=arr(S.diib).find(r=>r.id===dxe.dataset.dxe);if(x)openForm('diib',x);return}
@@ -921,14 +961,14 @@ function trail(){const p={v:view,co:view==='pick'?null:CUR,o:view==='odet'?curO:
 if(p.v==='pick')TR.length=1;
 else{if(T.v==='oedit'||(T.v==='odet'&&p.v==='orders'))TR.pop();const i=TR.findIndex(e=>sameP(e,p));if(i>0)TR.splice(i,1);TR.push(p);if(TR.length>30)TR.splice(1,1)}
 if(TAP)setTimeout(hist,0);clearTimeout(GT);GT=setTimeout(guard,80)}
-function openP(p){const y=p.y||0;if(p.co!==CUR){CUR=p.co;if(CUR){fco=CUR;try{localStorage.setItem('mt-co',CUR)}catch(e){}}}if(p.v==='odet')curO=p.o;goTo(p.v);scrollTo(0,y)}
+function openP(p){const y=p.y||0;if(p.co!==CUR){CUR=p.co;if(CUR)fco=CUR}if(p.v==='odet')curO=p.o;goTo(p.v);scrollTo(0,y)}
 function back(n){const l=topLayer();if(l){l[1]();TAP=false;n--}if(n<1)return;const gone=p=>p.co&&!CO[p.co];
 TR.length=Math.max(1,TR.length-n);while(TR.length>1&&gone(TR[TR.length-1]))TR.pop();openP(TR[TR.length-1])}
 function guard(){const on=!HGO&&!shut()&&depth()>HD;if(!on){if(CW){CW.destroy();CW=null}return}
 if(CW||!window.CloseWatcher||!matchMedia('(pointer:coarse)').matches)return;
 try{CW=new CloseWatcher();CW.onclose=()=>{CW=null;if(!shut())back(1);setTimeout(guard,0)}}catch(e){CW=null}}
 const LAYERS=[[()=>$('#cfm').classList.contains('on'),()=>$('#cfmN').click()],[()=>gateMode==='act'&&licOk,()=>hideGate()],
-[()=>$('#side').classList.contains('on'),()=>drawer(false)],[()=>!$('#bot').hidden,()=>{$('#bot').hidden=true}],[()=>$('#ov').classList.contains('on'),()=>closeF()]];
+[()=>$('#side').classList.contains('on'),()=>drawer(false)],[()=>!$('#bot').hidden,()=>{$('#bot').hidden=true}],[()=>$('#ov').classList.contains('on'),()=>closeF()],[()=>!!$('#ofed'),()=>MOD.of.shutEd()]];
 const topLayer=()=>LAYERS.find(l=>l[0]());
 const depth=()=>TR.length-1+(topLayer()?1:0);
 let HGO=0;
@@ -941,7 +981,7 @@ if(n>0)back(n);else if(n<0){HD+=n;hgo(n)}
 setTimeout(guard,0)}
 document.addEventListener('click',()=>{TR[TR.length-1].y=scrollY},true);
 ['click','submit'].forEach(k=>document.addEventListener(k,()=>{TAP=true;setTimeout(hist,0)}));
-document.addEventListener('input',e=>{const T=e.target;if(shut())return;if(MOD.fin&&MOD.fin.input(T))return;
+document.addEventListener('input',e=>{const T=e.target;if(shut())return;if(form&&form.mod&&T.closest('#frm')){MOD[form.mod].input(T);return}if(MOD.fin&&MOD.fin.input(T))return;
 if(T.id==='q'){q=T.value.trim().toLowerCase();const p=T.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p);return}
 if(view==='oedit'&&draft){if(T.dataset.w!==undefined)draft.widths[+T.dataset.w][T.dataset.f]=T.value;else if(T.dataset.l!==undefined)draft.layers[+T.dataset.l][T.dataset.f]=T.value;else readOForm();oSums()}
 if(T.dataset.ad!==undefined){cfg().addrs=(arr(cfg().addrs).length?cfg().addrs:DEFADDR.map(x=>({...x})));cfg().addrs[+T.dataset.ad][T.dataset.f]=T.value;save()}
@@ -951,6 +991,7 @@ if(T.id==='ccIn'){cfg().cc=T.value.trim();save()}if(T.id==='waitIn'){cfg().wait=
 if(view==='odet'){const o=S.orders.find(x=>x.id===curO);if(o&&T.id==='rw'){o.rw=T.value.trim();save();clearTimeout(rwT);rwT=setTimeout(()=>{render();const r=$('#rw');if(r){r.focus();r.setSelectionRange(r.value.length,r.value.length)}},900)}}});
 let rwT;
 document.addEventListener('change',e=>{const T=e.target;if(shut()&&T.id!=='bkFile')return;
+if(T.dataset.ofu!==undefined||(T.dataset.ofc!==undefined)||(form&&form.mod&&T.closest('#frm'))){need('of').then(m=>m.change(T)).catch(e=>{if(!e||e.message!=='version')toast(t('netErr'))});return}
 if(T.dataset.rd!==undefined){const L=[...T.files];T.value='';if(L.length)need('fin').then(m=>m.read(L)).catch(e=>{if(!e||e.message!=='version')toast(t('netErr'))});return}if(MOD.fin&&!shut()&&MOD.fin.change(T))return;
 if(T.dataset.cok){const L=cosList().map(x=>({...x})),x=L.find(y=>y.k===T.dataset.cok);if(x){x[T.dataset.f]=T.dataset.f==='ib'?ibIn(T.value):T.value.trim();cfg().cos=L;save();render()}return}
 if(T.id==='mibIn'){cfg().mib=ibIn(T.value);save();render();return}
@@ -1012,12 +1053,13 @@ if(!sent('sum')&&now>=8*60+30){mark('sum');const c=COK.map(k=>counts(k)).reduce(
 if(c.tod)p.push(c.tod+' '+t('dueToday'));if(c.late)p.push(c.late+' '+t('late'));if(c.ordWarn)p.push(c.ordWarn+' '+t('upOrders'));if(c.pay)p.push(c.pay+' '+t('payDue'));
 if(p.length)notify(t(now<720?'morning':'evening')+' '+userName()+': '+p.join('، '))}
 if(now>=9*60&&!sent('ihr')&&S.ihr.length){mark('ihr');const L=ihrRemind();if(L.length)notify(L.join('\n'))}
+if(now>=9*60+30&&!sent('res')){mark('res');const L=resRemind();if(L.length)notify(L.join('\n'))}
 if(now>=9*60&&!sent('acc')){const L=COK.filter(c=>accSt(c).on);if(L.length){mark('acc');notify(t('xAccN').replace('{m}',ymName(accSt(L[0]).ym)).replace('{c}',L.map(coName).join('، ')))}}
 if(DK&&DK.app&&DK.app.dock){const c={late:COK.reduce((a,k)=>a+alertN(k),0),tod:0};DK.app.dock.setBadge(c.late+c.tod?String(c.late+c.tod):'').catch(()=>{})}}
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),b=brand();x.fillStyle=b.c;x.beginPath();x.roundRect?x.roundRect(0,0,256,256,64):x.rect(0,0,256,256);x.fill();
 const img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">${b.p}</svg>`);return new Promise(r=>{img.onload=()=>{x.drawImage(img,0,0);r(c.toDataURL('image/png'))};img.onerror=()=>r(c.toDataURL('image/png'))})}
 function nPanel(){const on=nOn();return`<div class="panel"><h3>🔔 ${t('notifT')}</h3><p class="sub" style="margin:0 0 8px">${on?t('notifOn'):t('notifOff')}</p><label>${t('before')}<select id="lead">${[0,5,10,15,30,60].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?m+' '+t('min'):t('onTime')}</option>`).join('')}</select></label><div class="acts">${on?'':`<button class="pri" id="nOn">${t('notifBtn')}</button>`}${INS==='available'?`<button id="inst">${t('install')}</button>`:''}<button id="nTest">${t('notifTest')}</button></div><p class="sub" style="margin:8px 0 0;font-size:12px">${t('notifNote')}</p></div>`}
-const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.6.1-2576dc',DEV={phone:'905308668226'};
+const APP_URL='https://abojad94.github.io/mihwar',APP_VERSION='1.7.0-4e2597',DEV={phone:'905308668226'};
 const userName=()=>{const n=(lic()&&lic().n)||'';return n.trim().split(/\s+/)[0]||''};
 const cityOf=()=>cfg().city||{n:'Mersin',ctry:'Türkiye',lat:36.8121,lon:34.6415};
 async function loadWx(force){const c=cityOf(),key=c.lat+','+c.lon;
@@ -1031,9 +1073,10 @@ cfg().city={n:x.name,ctry:x.country||'',lat:x.latitude,lon:x.longitude};save();a
 function MHreg(n,v,fn){const P=PEND[n];if(!P)return;if(v!==APP_VERSION){updBanner();P.rej(new Error('version'));return}try{MOD[n]=fn(api())}catch(e){console.error(e)}}
 window.MHreg=MHreg;
 const api=()=>({payO,payF,SEEN,seenT,$,t,tx,esc,ic,num,money,sec,isOpen,OPEN,uid,toast,coName,coPills,cosList,cfg,save,brand,leftDays,fmtD,dayStr,dayStart,render,askConfirm,copyTxt,isAdmin,ownerData,waTo,phoneIntl,robotSvg,
-IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode,fmt,chips,mq,CURS,segBtns,openDlg,closeF,FILES,need,today,hhmm,day,sday,fday,ymName,logAdd,goTo,LOC,UNITS,INVT,tyL,invSign,tySide,invSide,invRet,amtT,usT,liT,usSum,usdOn,loadKur,perName,rcTot,rcvL,rcvV,rcvSub,invL,invV,invSub,kdvBal,kdvMoves,accSt,accTxt,accKey,newF,sgnd,balT,r2,pdfName,kdvMon,monBar,finMonths,inMon,setMon,monN,monY,mot,ihrSt,ihrIn,ihrBy,ihrMot,ihrL,ihrV,ihrSub,ihrPc,kg3,kgT,okDate,supCard,cKey,rnoT,rdBtn,addD,trade,trSum,invCo,goodsT,irsT,filed,fileNm,diff,ltr,liT,paySide,payA,payS,payT,payM,paySub,payL,payV,paySum,payTot,payDue,payDueL,payDueT,amt,DOCK,docK,docM,docSt,docsOf,docWarn,docL,docV,get MON(){return MON},
-setCo(k){if(CO[k]){CUR=fco=k;try{localStorage.setItem('mt-co',k)}catch(e){}}},clearQ(){q=''},get q(){return q},get S(){return S},get form(){return form},get CUR(){return CUR},get view(){return view},get LG(){return LG}});
-const PART={adm:'admin.js',bot:'bot.js',fin:'fin.js',pdf:'pdfv.js',rd:'read.js',oc:'ocr.js'};
+IDB,B32,LIC_EPOCH,TRIAL_DAYS,PLAN,APP_URL,normName,hexU,codeFmt,codeKey,codeVerify,licFp,addMonthsUTC,isOldCode,fmt,chips,mq,CURS,segBtns,openDlg,closeF,FILES,need,today,hhmm,day,sday,fday,ymName,logAdd,goTo,LOC,UNITS,INVT,tyL,invSign,tySide,invSide,invRet,amtT,usT,liT,usSum,usdOn,loadKur,perName,rcTot,rcvL,rcvV,rcvSub,invL,invV,invSub,kdvBal,kdvMoves,accSt,accTxt,accKey,newF,sgnd,balT,r2,pdfName,kdvMon,monBar,finMonths,inMon,setMon,monN,monY,mot,ihrSt,ihrIn,ihrBy,ihrMot,ihrL,ihrV,ihrSub,ihrPc,kg3,kgT,okDate,supCard,cKey,rnoT,rdBtn,addD,trade,trSum,invCo,goodsT,irsT,filed,fileNm,diff,ltr,liT,paySide,payA,payS,payT,payM,paySub,payL,payV,paySum,payTot,payDue,payDueL,payDueT,amt,DOCK,docK,docM,docSt,docsOf,docWarn,docL,docV,kept,opV,RSV,RKD,REV_D,rsSites,rsName,rkAt,rkDue,rkT,resOpen,resSt,resLine,shut,oState,OFF,ymd,HEXC,step(){TAP=true;hist()},
+newOrder(v){openOEdit(null);Object.assign(draft,v);render();return draft.id},get MON(){return MON},
+setCo(k){if(CO[k])CUR=fco=k},clearQ(){q=''},get q(){return q},get S(){return S},get form(){return form},get CUR(){return CUR},get view(){return view},get LG(){return LG}});
+const PART={adm:'admin.js',bot:'bot.js',fin:'fin.js',pdf:'pdfv.js',rd:'read.js',oc:'ocr.js',of:'ofis.js'};
 function need(n){if(MOD[n])return Promise.resolve(MOD[n]);if(PEND[n])return PEND[n].p;let res,rej;const p=new Promise((a,b)=>{res=a;rej=b});PEND[n]={p,res,rej};
 const s=document.createElement('script');s.src=PART[n]+'?v='+APP_VERSION;
 s.onload=()=>{delete PEND[n];if(MOD[n])res(MOD[n]);else rej(new Error('load'))};s.onerror=()=>{delete PEND[n];s.remove();rej(new Error('net'))};document.head.appendChild(s);return p}
@@ -1155,6 +1198,7 @@ let s=`📋 ${OFF[co]||coName(co)} — ${day(tt)}\n\n✅ ${t('ownDone')}:\n`+(L.
 s+=`\n\n⏳ ${t('ownOpen')}:\n`+(I.length?I.map(i=>`- ${i.t}${i.due<tt?' ⚠':''}`).join('\n'):'—');
 if(O.length)s+=`\n\n📦 ${t('orders')}:\n`+O.map(o=>{const c=oCur(o),n=oNext(o);return`- ${o.name} (${oPct(o)}%): ${c?sLabel(o,c):t('st_new')}${n?' → '+sLabel(o,n):''}`}).join('\n');
 const P=S.pay.filter(p=>p.co===co&&p.d===tt),D=payDueL(co).filter(o=>diff(payDue(o),tt)<=7);
+const R=resOpen(co);if(R.length)s+=`\n\n⚠ ${t('res')}:\n`+R.map(x=>`- ${tx(RKD[x.k].n)}: ${x.t} (${resSt(x).x})`).join('\n');
 if(P.length)s+=`\n\n💰 ${t('pays')}:\n`+P.map(p=>`- ${payT(p)}: ${p.party} — ${payA(p)}`).join('\n');
 if(D.length)s+=`\n\n⏰ ${t('payDue')}:\n`+D.map(o=>`- ${o.name} — ${money(amt(o).tot,o.cur)} (${payDueT(o)})`).join('\n');
 return s+`\n\n— ${tx(brand().n)}`}
@@ -1170,8 +1214,8 @@ il:invL(),i:mine(S.inv).map(i=>({...(i.rj?{y:'rej',j:t('cJ1')}:{y:i.ty}),p:i.d.s
 pl:payL(),p:mine(S.pay).map(p=>({p:p.d.slice(0,7),t:p.party,m:paySub(p),a:payS(p),g:p.dir==='in'?1:0,y:payM(p),v:payV(payF(p)?p:{...p,file:{id:''}}),...(days&&payF(p)?fOf(p,ready):{})})),
 ps:(P=>(days?['',...finMonths(co).slice(0,36),...new Set(finMonths(co).map(m=>m.slice(0,4)))]:['']).map(k=>{const L=P.filter(p=>p.d.startsWith(k));return{k,n:L.length,i:paySum(L,'in'),o:paySum(L,'out')}}).filter(m=>m.n))(S.pay.filter(p=>p.co===co&&p.d>=from)),
 pd:payDueL(co).slice(0,60).map(o=>({t:o.name,m:[o.mf,fday(payDue(o))].filter(Boolean).join(' · '),a:money(amt(o).tot,o.cur),x:payDueT(o),l:diff(payDue(o),today())<=7?1:0})),
-...(days?{dl:docL(),d:docsOf(co).slice(0,200).map(d=>{const s=docSt(d);return{t:d.t,k:tx(DOCK[d.k]),y:docM(d),x:s.x,w:docWarn(d)?1:0,z:s.inf?1:0,v:docV(d),...(d.file.id?fOf(d,ready):{})}})}:{}),
-L:{pays:t('pays'),pin:t('pIt'),pou:t('pOt'),pdu:t('payDue'),docs:t('docs'),how:t('dHow'),sel:t('dSel'),ddl:t('dDl'),dsh:t('dSh'),rdy:t('dRdy'),clr:t('dClr'),kdv:t('kdv'),op:t('xOpenB'),in:t('xIn'),out:t('xOut'),acc:t('acc'),rcv:t('rcv'),inv:t('invs'),all:t('all'),buy:t('xBuy'),sell:t('xSell'),wi:t('xWith'),wo:t('xNo'),open:t('xOpen'),dl:t('xDl'),load:t('xLoad'),err:t('xErr'),wait:t('xWait'),more:t('xMore'),now:t('xNow'),sup:t('sup'),cb:t('cB'),cs:t('cS'),un:t('cU1'),ihr:t('ihr'),iop:t('iOpen'),icl:t('iClosed'),ile:t('iLeft'),iou:t('iOut'),end:t('xEnd'),mon:t('xMon'),endy:t('xEndY'),yr:t('xYear'),mo:t('xMonth')}}}
+...(days?{dl:docL(),d:docsOf(co).slice(0,200).map(d=>{const s=docSt(d);return{t:d.t,k:tx(DOCK[d.k]),y:docM(d),x:s.x,w:docWarn(d)?1:0,z:s.inf?1:0,v:docV(d),...(d.file.id?fOf(d,ready):{})}}).concat(opsOwn(co,ready)).sort((a,b)=>b.w-a.w),rsl:t('rsLb').split('|'),rs:resOwn(co,ready),rc:rsSites().filter(s=>rkAt(co,s.k)).map(s=>({n:s.n,y:s.m,x:rkT(rkAt(co,s.k))}))}:{}),
+L:{res:t('res'),rsn:t('rsNoO'),rsc:t('rsLasts'),rsd:t('rsDn'),pays:t('pays'),pin:t('pIt'),pou:t('pOt'),pdu:t('payDue'),docs:t('docs'),how:t('dHow'),sel:t('dSel'),ddl:t('dDl'),dsh:t('dSh'),rdy:t('dRdy'),clr:t('dClr'),kdv:t('kdv'),op:t('xOpenB'),in:t('xIn'),out:t('xOut'),acc:t('acc'),rcv:t('rcv'),inv:t('invs'),all:t('all'),buy:t('xBuy'),sell:t('xSell'),wi:t('xWith'),wo:t('xNo'),open:t('xOpen'),dl:t('xDl'),load:t('xLoad'),err:t('xErr'),wait:t('xWait'),more:t('xMore'),now:t('xNow'),sup:t('sup'),cb:t('cB'),cs:t('cS'),un:t('cU1'),ihr:t('ihr'),iop:t('iOpen'),icl:t('iClosed'),ile:t('iLeft'),iou:t('iOut'),end:t('xEnd'),mon:t('xMon'),endy:t('xEndY'),yr:t('xYear'),mo:t('xMonth')}}}
 function ownerData(co,days=30,ready=null,lim=400){const tt=today(),L=S.log.filter(l=>l.d===tt&&arr(l.cos).includes(co)),I=open().filter(i=>cosOf(i).includes(co)&&i.due<=tt).sort(byT),O=S.orders.filter(o=>o.buyer===co&&oState(o)!=='done');
 return{v:2,co,lg:LG,at:tt+' '+hhmm(),b:tx(brand().n),cos:cosList().filter(x=>x.k===co).map(x=>({k:x.k,n:coName(x.k),c:x.c})),wx:{n:tx(PLACE[cityOf().n]||cityOf().n),y:tx(CTRY[cityOf().ctry]||cityOf().ctry),lat:+cityOf().lat,lon:+cityOf().lon},
 done:L.map(l=>[l.tm||'',l.t+(l.r?' ('+l.r+')':'')]),
@@ -1183,13 +1227,14 @@ fin:finData(co,days,ready,lim),
 L:{hist:t('ownHist'),hs:days?t('ownHistS'):'',res:t('ownRes'),plan:t('ownPlan'),who:t('ownWho'),note:t('fNote'),rep:t('fRep'),done:t('ownDone'),open:t('ownOpen'),ord:t('orders'),late:t('late'),none:'—',next:'→'}}}
 async function ownerLink(co){const raw=new TextEncoder().encode(JSON.stringify(ownerData(co,0)));const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';z.forEach(x=>b+=String.fromCharCode(x));
 return APP_URL+'/owner.html#d='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-const hasData=()=>S.ihr.length+S.pay.length+S.rc.length+S.sl.length+S.inv.length+Object.keys(S.kdv).length+S.items.length+S.orders.length+S.docs.length+S.sup.length+S.log.length+arr(S.diib).length+arr(S.mails).length>0;
+const hasData=()=>S.op.length+S.stm.length+S.res.length+Object.keys(S.rck).length+S.ihr.length+S.pay.length+S.rc.length+S.sl.length+S.inv.length+Object.keys(S.kdv).length+S.items.length+S.orders.length+S.docs.length+S.sup.length+S.log.length+arr(S.diib).length+arr(S.mails).length>0;
 function askConfirm(title,msg,yes){return new Promise(res=>{const o=$('#cfm'),y=$('#cfmY'),n=$('#cfmN');$('#cfmT').textContent=title;$('#cfmM').textContent=msg;y.textContent=yes||t('save');n.textContent=t('cancel');o.classList.add('on');
 const done=v=>{o.classList.remove('on');y.onclick=n.onclick=null;res(v)};y.onclick=()=>done(true);n.onclick=()=>done(false);setTimeout(()=>n.focus(),30)})}
 const toB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]||'');f.onerror=()=>rej(f.error);f.readAsDataURL(new Blob([b]))});
+const isPng=b=>[137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v);
 const unB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-async function filesOut(){const L=[];let miss=0;for(const id of new Set(filed().map(i=>i.file.id))){let r=null;try{r=await FILES.get(id)}catch(e){}if(!r||!r.b){miss++;continue}L.push((L.length?',':'')+JSON.stringify(id)+':'+JSON.stringify({n:r.n,b:await toB64(r.b)}))}return{L,miss}}
-async function filesIn(fs){let bad=0;for(const id of Object.keys(fs)){const f=fs[id];try{if(!FID.test(id)||!isObj(f)||typeof f.b!=='string'||f.b.length>15e6)throw new Error('file');const b=unB64(f.b);if(String.fromCharCode(...b.slice(0,5))!=='%PDF-')throw new Error('pdf');await FILES.put(id,{at:Date.now(),n:okTxt(f.n).slice(-120),b})}catch(e){console.warn('file',e);bad++}}return bad}
+async function filesOut(){const L=[];let miss=0;for(const id of new Set(kept().map(i=>i.file.id))){let r=null;try{r=await FILES.get(id)}catch(e){}if(!r||!r.b){miss++;continue}L.push((L.length?',':'')+JSON.stringify(id)+':'+JSON.stringify({n:r.n,b:await toB64(r.b)}))}return{L,miss}}
+async function filesIn(fs){let bad=0;for(const id of Object.keys(fs)){const f=fs[id];try{if(!FID.test(id)||!isObj(f)||typeof f.b!=='string'||f.b.length>15e6)throw new Error('file');const b=unB64(f.b);if(String.fromCharCode(...b.slice(0,5))!=='%PDF-'&&!isPng(b))throw new Error('pdf');await FILES.put(id,{at:Date.now(),n:okTxt(f.n).slice(-120),b})}catch(e){console.warn('file',e);bad++}}return bad}
 async function backupOut(){flushNow();try{const F=await filesOut(),b=new Blob([JSON.stringify({app:'mihwar',v:APP_VERSION,at:new Date().toISOString(),data:S}).slice(0,-1),',"files":{',...F.L,'}}'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mihwar-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 cfg().lastBk=Date.now();save();toast(F.miss?t('bkFiles').replace('{n}',F.miss):t('bkDone'));if(view==='today'||view==='set')render()}catch(e){toast(t('copyFail'))}}
 function backupIn(file){if(LOCKED&&licOk)return;const fr=new FileReader();fr.onload=async()=>{let j;try{j=JSON.parse(fr.result)}catch(e){toast(t('bkBad'));return}
@@ -1235,7 +1280,8 @@ await runGate();await testWipe(oldV);
 actShow();
 addEventListener('hashchange',()=>{if(!linkBlock()){actLink();actShow()}});
 try{history.scrollRestoration='manual'}catch(e){}HD=(history.state&&history.state.d)||0;addEventListener('popstate',onBack);
-status('ok');render();if(HD>depth())hist();drawBot();document.documentElement.classList.add('ready');
+if(AT&&(AT.c?CO[AT.c]:['set','cust'].includes(AT.v))){view=AT.v;if(view==='odet')curO=okTxt(AT.o);if(view==='oedit'){const d=isObj(AT.d)?norm({orders:[AT.d]}).orders[0]:null;if(d){draft=d;if(S.orders.some(o=>o.id===d.id)){draft._edit=true;curO=d.id}}else view='orders'}}else{CUR=null;view='pick'}
+status('ok');render();if(AT&&view!=='pick')scrollTo(0,+AT.y||0);['pagehide','visibilitychange'].forEach(n=>addEventListener(n,()=>{if(!shut())keepAt()},true));if(HD>depth())hist();drawBot();document.documentElement.classList.add('ready');
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=hhmm();skyTick()},15000);
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();if(view!=='oedit')render()}},60000);
 setInterval(tick,30000);setTimeout(tick,3000);

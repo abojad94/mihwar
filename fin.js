@@ -1,4 +1,4 @@
-MHreg('fin','1.6.1-2576dc',A=>{
+MHreg('fin','1.7.0-4e2597',A=>{
 const{usT,liT,usSum,usdOn,loadKur,$,t,tx,esc,ic,money,fmt,sec,isOpen,OPEN,uid,toast,save,render,goTo,chips,mq,CURS,segBtns,openDlg,closeF,FILES,need,today,hhmm,day,sday,fday,ymName,logAdd,hexU,
 UNITS,INVT,tyL,invSign,tySide,invSide,invRet,amtT,perName,rcTot,rcvL,rcvV,rcvSub,invL,invV,invSub,kdvBal,kdvMoves,accSt,accTxt,accKey,newF,sgnd,balT,r2,kdvMon,monBar,finMonths,inMon,setMon,monN,monY,mot,ihrSt,ihrIn,ihrBy,ihrMot,ihrL,ihrV,ihrSub,ihrPc,kg3,kgT,okDate,supCard,cKey,rnoT,rdBtn,addD,coName,cosList,cfg,trade,trSum,invCo,goodsT,irsT,diff,paySide,payO,payA,payS,payT,payM,paySub,payL,payV,paySum,payTot,payDue,payDueL,payDueT,amt,DOCK,docK,docM,docSt,docsOf,docWarn,docL,docV,fileNm}=A;
 const S=()=>A.S,CO=()=>A.CUR,cc=()=>`var(--${CO()})`;
@@ -416,7 +416,7 @@ return`<div class="fx-mv">${mot(i.ty,40)}<span><b>${esc(i.party)}</b><small><bdi
 if(q.k==='pay'&&q.st!=='wait'){const p=q.py&&S().pay.find(p=>p.id===q.py),P=p||q.P,o=p&&p.oid&&S().orders.find(o=>o.id===p.oid);
 return`<div class="fx-mv">${mot(p?payM(p):'hour',42)}<span><b>${esc(P.party||q.n)}</b>${P.amt?`<small><bdi class="ib">${esc(payS(P))}</bdi> · ${esc(fday(P.d))}</small>`:''}<small class="${p?q.st==='dup'?'':'fx-u':'fx-d'}">${p?q.st==='dup'?x('rDup'):'✓ '+x(q.hand?'rOkU':'rOk')+' '+esc(co+payT(p)+(p.per?' · '+t('pPer'):'')):esc(co)+x('rAsk')+' '+q.why.map(x).join(' · ')}</small>${o?`<small class="fx-u">✓ ${esc(x('pOrd').replace('{n}',o.name))}</small>`:''}</span><div class="acts">${p?btn('rdGo',x('rOpen')):btn('rdAsk',x('rGo'),'pri')+btn('rdDel',t('del'),'del')}</div></div>`}
 const R=q.R;return`<div class="fx-mv">${mot(q.st==='wait'?'read':q.st==='ask'?'hour':'pdf',40)}<span><b>${esc(R&&(R.no||R.d)?[partyOf(q,sideQ(q)),R.no].filter(Boolean).join(' · '):q.n)}</b>${q.st==='wait'?`<small>${x(q.pic?'rWp':'rW')}</small>`:`<small class="fx-d">${q.st==='ask'?esc(co)+x('rAsk')+' ':''}${q.why.map(x).join(' · ')}</small>`}</span>${q.st==='wait'?'':`<div class="acts">${q.st==='ask'?btn('rdAsk',x('rGo'),'pri'):''}${btn('rdDel',t('del'),'del')}</div>`}</div>`}
-async function pdf(id,dl){const i=A.filed().find(q=>q.id===id);if(!i)return;let r=null;try{r=await FILES.get(i.file.id)}catch(e){}if(!r||!r.b){toast(x('noFile'));return}
+async function pdf(id,dl){const i=A.kept().find(q=>q.id===id);if(!i)return;let r=null;try{r=await FILES.get(i.file.id)}catch(e){}if(!r||!r.b){toast(x('noFile'));return}
 let P;try{P=await need('pdf')}catch(e){if(!e||e.message!=='version')toast(t('netErr'));return}
 if(dl){P.download(r.b,fileNm(i));return}
 const b=document.getElementById('pv-'+id);if(!b)return;if(!b.hidden){b.hidden=true;b.textContent='';b.classList.remove('z');return}
@@ -476,5 +476,5 @@ return true}
 const kdvIn=f=>({v:r2(mny(f.v.value,true,true)),d:f.d.value||today()});
 function kdvPrev(){const f=$('#kdvf').elements;$('#kdvp').innerHTML=f.v.value.trim()?`${t('xNow')}: <b>${esc(balT(kdvBal(CO(),kdvIn(f)).v))}</b>`:''}
 function submit(f){if(f.id!=='kdvf')return false;const n=kdvIn(f.elements);if(!f.elements.v.value.trim())return true;S().kdv[CO()]=n;save();render();toast(t('saved'));return true}
-return{view:v=>({rcv:vRcv,invs:vInvs,kdv:vKdv,acc:vAcc,ihr:vIhr,sup:vSup,byr:vSup,pays:vPays,docs:vDocs})[v](),payOrder,read,click,input,change,submit,save:m=>{m.kind==='ih'?hSave(m.obj):m.kind==='ex'?eSave(m):m.kind==='im'?pSave():m.kind==='py'?pySave(m.obj).catch(e=>console.error(e)):m.kind==='do'?doSave(m.obj).catch(e=>console.error(e)):m.kind==='rc'?rcSave(m.obj,m.sl).catch(e=>console.error(e)):inSave(m.obj).catch(e=>console.error(e))},mny};
+return{view:v=>({rcv:vRcv,invs:vInvs,kdv:vKdv,acc:vAcc,ihr:vIhr,sup:vSup,byr:vSup,pays:vPays,docs:vDocs})[v](),payOrder,read,click,input,change,submit,save:m=>{m.kind==='ih'?hSave(m.obj):m.kind==='ex'?eSave(m):m.kind==='im'?pSave():m.kind==='py'?pySave(m.obj).catch(e=>console.error(e)):m.kind==='do'?doSave(m.obj).catch(e=>console.error(e)):m.kind==='rc'?rcSave(m.obj,m.sl).catch(e=>console.error(e)):inSave(m.obj).catch(e=>console.error(e))},mny,imgPdf,facts};
 });

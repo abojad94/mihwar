@@ -1,7 +1,7 @@
-const V='1.6.1-2576dc';
+const V='1.7.0-4e2597';
 const OWN=self.registration.scope.endsWith('owner.html');
 const C=(OWN?'mihwar-o-':'mihwar-a-')+V,X='mihwar-x';
-const CORE=OWN?['owner.html','mot.js','sky.js','kur.js','owner.js','pdfv.js','icon-192.png']:['./','mot.js','sky.js','kur.js','app.js','fin.js','pdfv.js','read.js','ocr.js','manifest.webmanifest','icon-192.png'];
+const CORE=OWN?['owner.html','mot.js','sky.js','kur.js','owner.js','pdfv.js','icon-192.png']:['./','mot.js','sky.js','kur.js','app.js','fin.js','pdfv.js','read.js','ocr.js','ofis.js','manifest.webmanifest','icon-192.png'];
 const TXT=/(\/|\.html|\.js)$/;
 const EXT=/^https:\/\/(fonts\.googleapis\.com\/|fonts\.gstatic\.com\/|www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/|cdn\.jsdelivr\.net\/npm\/(tesseract\.js(-core)?@5\.1\.1|@tesseract\.js-data\/tur@1\.0\.0)\/)/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(async u=>{
